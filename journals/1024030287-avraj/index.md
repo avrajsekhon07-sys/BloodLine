@@ -15,7 +15,7 @@
 
 ## My Contribution
 
-My primary contribution to the BloodLine project focused on the **predictive demand and shortage-analysis pipeline**, followed by backend completion, the user interface and delivery.
+My primary contribution to the BloodLine project focused on the **predictive demand and shortage-analysis pipeline**, followed by the user interface, the public deployment and the project documentation (SRS and end-semester report).
 
 | Area | Work |
 |---|---|
@@ -23,20 +23,20 @@ My primary contribution to the BloodLine project focused on the **predictive dem
 | **Forecasting** | 14-day baseline, Simple Exponential Smoothing (SES) and SARIMA; rolling-origin backtesting; MAE and RMSE; lowest-MAE model selection |
 | **Shortage risk** | Shortfall calculation; LOW / MODERATE / HIGH classification with explanations |
 | **Integration** | Forecasting and risk results connected to the dashboard and donor matching |
-| **Backend** | Donation recording, account management, activity log, notifications; unit expiry tracking; multi-bank regional view |
-| **Interface** | Role-based dashboard, Evaluation page and what-if scenarios |
-| **Security & delivery** | Login rate limiting; CI workflow and repository setup; public deployment on Render and final improvements (map heatmap, demo logins, notifications) |
+| **Interface** | Role-based dashboard, Evaluation page, what-if Scenarios page, map-based regional view with shortage heatmap |
+| **Deployment** | Public deployment on Render with Neon PostgreSQL, one-click demo logins, faster SARIMA with background warm-up |
+| **Documentation** | Compilation of the SRS (v1.0) and the end-semester project report |
 
 ## Key Results
 
 - SARIMA has the lowest backtest MAE for all eight blood groups on the live data (for example O+: MAE 2.57 against 3.17 for the baseline).
 - Making SARIMA fit once instead of twice made it about 20× faster (18.7 s → 0.9 s for O+ locally) with the same backtest errors.
 - Shortage-flag F1 of 0.887 and 0 matching-rule violations on the Evaluation page.
-- 61 automated tests passing locally and in GitHub Actions.
+- SRS v1.0 and the end-semester report compiled in the UCS503 format.
 
 ## Technology
 
-Python 3.12 · FastAPI · SQLAlchemy · Alembic · pandas · NumPy · statsmodels · PostgreSQL (Neon) · HTML/CSS/JavaScript · Leaflet + OpenStreetMap · pytest · ruff · GitHub Actions · Docker · Render
+Python 3.12 · pandas · NumPy · statsmodels · HTML/CSS/JavaScript · Leaflet + OpenStreetMap · Render · Neon PostgreSQL · LaTeX
 
 ## Weekly Journal
 
@@ -50,9 +50,9 @@ Python 3.12 · FastAPI · SQLAlchemy · Alembic · pandas · NumPy · statsmodel
 | 6 | [Shortage Risk Detection](w6-shortage-risk-detection.md) | Explainable LOW / MODERATE / HIGH rule |
 | 7 | [Integration & Testing](w7-integration-testing.md) | Forecast → risk → dashboard → donor matching |
 | 8 | [Forecasting Model Research](w8-forecasting-model-research.md) | Plan to add SARIMA as a third candidate |
-| 9 | [Requirements (SRS)](w9-requirements-srs.md) | SRS v1.0 forecasting and risk sections |
+| 9 | [Requirements (SRS)](w9-requirements-srs.md) | SRS v1.0 compiled |
 | 10 | [Evaluation and Matching Design](w10-evaluation-and-matching-design.md) | Evaluation plan for forecasts, shortages and matching |
-| 11 | [Integration and Delivery Planning](w11-integration-and-delivery-planning.md) | Prioritised completion, testing and CI plan |
-| 12 | [Backend Completion and UI](w12-backend-completion-and-ui.md) | Mandatory SRS requirements, SARIMA + RMSE, new UI |
-| 13 | [Evaluation, Security and Git/CI](w13-evaluation-security-and-git.md) | Evaluation page, rate limiting, CI passing, PR merged |
-| 14 | [Public Deployment and Final Improvements](w14-deployment-and-final-improvements.md) | Live on Render; SARIMA on every page; map heatmap |
+| 11 | [Completion and Documentation Planning](w11-completion-and-documentation-planning.md) | SRS gap analysis, UI plan and report outline |
+| 12 | [Forecasting Extension and UI](w12-forecasting-extension-and-ui.md) | SARIMA + RMSE; new role-based interface |
+| 13 | [Evaluation and Scenarios](w13-evaluation-and-scenarios.md) | Evaluation and what-if Scenarios pages |
+| 14 | [Deployment and Final Report](w14-deployment-and-final-report.md) | Live on Render; map heatmap; end-semester report |

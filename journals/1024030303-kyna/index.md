@@ -12,10 +12,12 @@
 
 The work assigned to me in the team's division of work:
 
+- Backend completion: donation recording, administrator account management, activity log, donor notifications, unit expiry tracking, and the multi-bank regional stock API with redistribution suggestions
+- Login rate limiting
+- GitHub Actions CI (lint, tests, Docker build), Docker Compose and repository setup
 - Frontend pages for the inventory, hospital, screening and donor roles
 - API and end-to-end testing (test plan and test cases)
 - UML and DFD diagrams
-- SRS compilation and report documentation
 
 [Kyna: confirm or edit this list so that it matches the work you actually did.]
 
@@ -32,6 +34,6 @@ The work assigned to me in the team's division of work:
 - [Week 9: Software Requirements Specification](w9-requirements-srs.md)
 - [Week 10](w10.md)
 - [Week 11: Integration and Delivery Planning](w11-integration-and-delivery-planning.md)
-- [Week 12](w12.md)
-- [Week 13](w13.md)
+- [Week 12: Backend Completion](w12-backend-completion.md)
+- [Week 13: Security, Notifications and CI](w13-security-notifications-and-ci.md)
 - [Week 14: Deployment and Final Review](w14-deployment-and-final-review.md)
