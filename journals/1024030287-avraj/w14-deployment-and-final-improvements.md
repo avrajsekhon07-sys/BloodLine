@@ -1,5 +1,7 @@
 # Week 14: Public Deployment and Final Improvements
 
+> **Week 14 · Deployment** · Status: completed
+
 ## Objective
 
 To deploy BloodLine publicly so it can be demonstrated without a local setup, and to fix the problems found while using the live version.
@@ -30,6 +32,15 @@ Each change was checked with the backend test suite (61 tests passing) and in a 
 ## Tools and AI assistance
 
 An AI assistant (Claude) was used to deploy the application, write the changes and tests, and diagnose the issues above. I created and configured the Render services and their environment settings, chose which features to add or remove (map heatmap, demo logins, in-app notifications only), tested the live site in Chrome for each role and reported the problems listed above.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Render deployment runbook | [deployment-render.md](../../docs/deployment-render.md) |
+| API image | [Dockerfile](../../code/backend/Dockerfile) |
+| SARIMA warm-up | [main.py](../../code/backend/app/main.py) |
+| Live application | [https://bloodline-avrajsekhon-ui.onrender.com](https://bloodline-avrajsekhon-ui.onrender.com) |
 
 ## Outcome
 

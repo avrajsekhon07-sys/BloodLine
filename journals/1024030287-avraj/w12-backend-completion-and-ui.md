@@ -1,5 +1,7 @@
 # Week 12: Completing the Backend, Extending the Forecasting and Redesigning the Interface
 
+> **Week 12 · Backend & UI** · Status: completed
+
 ## Objective
 
 To audit the working prototype against the SRS, complete the missing mandatory requirements, strengthen the forecasting evaluation, and replace the basic interface with a polished role-based one.
@@ -23,6 +25,16 @@ Backend unit tests were written for the risk rule (including the SRS example of 
 ## Tools and AI assistance
 
 An AI assistant (Claude) was used to generate and refactor code, write tests and help troubleshoot. I audited the prototype against the SRS, decided which requirements to complete, ran the application locally, tested each role in Chrome, reported the problems I found and integrated the changes into the project.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Donations | [donations.py](../../code/backend/app/routers/donations.py) |
+| Account management | [admin_users.py](../../code/backend/app/routers/admin_users.py) |
+| Unit expiry | [units.py](../../code/backend/app/routers/units.py) |
+| Regional view | [regional.py](../../code/backend/app/routers/regional.py) |
+| Role-based UI | [index.html](../../code/frontend/index.html) |
 
 ## Outcome
 

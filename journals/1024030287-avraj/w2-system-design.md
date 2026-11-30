@@ -1,5 +1,7 @@
 # Week 2: System Design
 
+> **Week 2 · Design** · Status: completed
+
 ## Objective
 
 To understand the architecture, data flow, and database structure required for integrating the predictive component into BloodLine.
@@ -25,6 +27,13 @@ The predictive module mainly works with:
 ## Key Learning
 
 The predictive functionality is implemented as part of the backend service layer. The frontend communicates with the backend through REST APIs and JSON responses, while the backend interacts with the SQLite database.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Database models | [models.py](../../code/backend/app/models.py) |
+| Architecture diagram | [architecture.png](../../assets/architecture.png) |
 
 ## Outcome
 

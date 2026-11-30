@@ -1,5 +1,7 @@
 # Week 9: Software Requirements Specification
 
+> **Week 9 · Requirements** · Status: completed
+
 ## Objective
 
 To document the complete requirements of the BloodLine platform in a Software Requirements Specification so that design, implementation and testing can be checked against it.
@@ -13,6 +15,12 @@ To document the complete requirements of the BloodLine platform in a Software Re
 - Specified the donor-compatibility table and the matching rules (compatible group, availability, consent, cooldown period).
 - Defined the data model (users, donors, blood banks, inventory, transactions, demand history, predictions, alerts, requests, screening records).
 - Added non-functional requirements (inventory update within 1 s, dashboard within 3 s and donor search within 2 s for up to 50 users), security requirements and business rules, such as final donor clearance by medical staff only and simulated data never being presented as real.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| SRS v1.0 | [BloodLine_SRS 2.pdf](../../docs/BloodLine_SRS%202.pdf) |
 
 ## Outcome
 

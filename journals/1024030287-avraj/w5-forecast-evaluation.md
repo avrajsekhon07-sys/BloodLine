@@ -1,5 +1,7 @@
 # Week 5: Forecast Evaluation
 
+> **Week 5 · Evaluation** · Status: completed
+
 ## Objective
 
 To evaluate the forecasting approaches and select the better-performing model using historical data.
@@ -20,6 +22,7 @@ A forecasting model should be evaluated before being used for future predictions
 
 ## Backtesting Process
 
+```text
 Historical Demand
        ↓
 Select a historical forecast origin
@@ -33,12 +36,15 @@ Calculate MAE
 Move the forecast origin forward
        ↓
 Repeat
+```
 
 ## MAE
 
 Mean Absolute Error is calculated as:
 
+```text
 MAE = Mean(|Actual - Predicted|)
+```
 
 A lower MAE indicates that the forecasting method produced smaller prediction errors.
 
@@ -49,6 +55,13 @@ The baseline and SES models were evaluated using the same historical data. The m
 ## Key Learning
 
 The actual future demand cannot be compared with today's prediction immediately because the future values are not yet known. Backtesting solves this problem by using known historical data to simulate future predictions.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Backtest and model selection | [forecasting.py](../../code/backend/app/services/forecasting.py) |
+| Unit tests (backtest, selection) | [test_logic.py](../../code/backend/tests/test_logic.py) |
 
 ## Outcome
 

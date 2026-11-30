@@ -1,5 +1,7 @@
 # Week 13: Evaluation, Security Hardening and Git/CI Setup
 
+> **Week 13 · Evaluation, security & CI** · Status: completed
+
 ## Objective
 
 To measure the system against the proposal's metrics, harden login security, make push notifications reliable, and publish the project to the course repository with automated checks.
@@ -27,6 +29,14 @@ Checked each role manually in Chrome, including donor notification delivery, and
 ## Tools and AI assistance
 
 An AI assistant (Claude) was used to write code and tests and to help diagnose the errors above. I tested each role and the push notifications in Chrome, found and reported the notification and CI failures, re-subscribed browsers to confirm the fix, and set up the repository, branch and pull request.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Evaluation and Scenarios pages | [ml-pages.js](../../code/frontend/ml-pages.js) |
+| Login rate limiter | [ratelimit.py](../../code/backend/app/services/ratelimit.py) |
+| CI workflow | [bloodline-ci.yml](../../.github/workflows/bloodline-ci.yml) |
 
 ## Outcome
 

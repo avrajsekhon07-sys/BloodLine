@@ -1,5 +1,7 @@
 # Week 7: Integration and Testing
 
+> **Week 7 · Integration** · Status: completed
+
 ## Objective
 
 To integrate the forecasting and shortage-risk components with the BloodLine application and verify their complete workflow.
@@ -17,6 +19,7 @@ To integrate the forecasting and shortage-risk components with the BloodLine app
 
 ## End-to-End Workflow
 
+```text
 Historical Demand
        ↓
 Demand Forecasting
@@ -36,6 +39,7 @@ LOW / MODERATE / HIGH
 Dashboard / Risk Alert
        ↓
 Potential Donor Matching
+```
 
 ## Testing
 
@@ -48,6 +52,14 @@ The predictive workflow was tested using different combinations of:
 - Zero-stock situations
 
 The results were checked to ensure that the calculated risk level matched the defined rules.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Risk API | [risk.py](../../code/backend/app/routers/risk.py) |
+| API tests | [test_api.py](../../code/backend/tests/test_api.py) |
+| Dashboard | [index.html](../../code/frontend/index.html) |
 
 ## Outcome
 

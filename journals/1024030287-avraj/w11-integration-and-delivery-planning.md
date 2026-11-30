@@ -1,5 +1,7 @@
 # Week 11: Integration, Testing and Delivery Planning
 
+> **Week 11 · Planning** · Status: completed
+
 ## Objective
 
 To plan how the remaining parts of the system would be completed, tested and delivered so that every SRS requirement is covered.
@@ -12,6 +14,13 @@ To plan how the remaining parts of the system would be completed, tested and del
 - Thought through role-based access and security needs: password hashing, expiring tokens, per-role permissions and limits on repeated failed logins.
 - Sketched the structure of the dashboards for each role and the information each one should show.
 - Planned the division of work across the team by area (database, backend, frontend, forecasting).
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| CI workflow | [bloodline-ci.yml](../../.github/workflows/bloodline-ci.yml) |
+| Database migrations | [alembic](../../code/backend/alembic) |
 
 ## Outcome
 

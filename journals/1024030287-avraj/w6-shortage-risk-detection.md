@@ -1,5 +1,7 @@
 # Week 6: Shortage Risk Detection
 
+> **Week 6 · Shortage risk** · Status: completed
+
 ## Objective
 
 To determine whether the predicted blood demand can be met using the current inventory and classify the shortage risk.
@@ -17,15 +19,19 @@ To determine whether the predicted blood demand can be met using the current inv
 
 The expected shortage is calculated as:
 
+```text
 Shortfall = Predicted Demand - Current Stock
+```
 
 For example:
 
+```text
 Predicted demand = 83.4 units
 Current stock = 10 units
 
 Shortfall = 83.4 - 10
           = 73.4 units
+```
 
 ## Risk Classification
 
@@ -60,6 +66,13 @@ Since the shortfall is greater than the defined threshold, the blood group is cl
 ## Key Learning
 
 Forecasting tells us how much blood may be required, while shortage-risk detection determines whether the current inventory is sufficient to satisfy that predicted demand.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Risk rule | [risk.py](../../code/backend/app/services/risk.py) |
+| Unit tests (SRS example, risk levels) | [test_logic.py](../../code/backend/tests/test_logic.py) |
 
 ## Outcome
 

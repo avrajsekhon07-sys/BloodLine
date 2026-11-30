@@ -1,5 +1,7 @@
 # Week 1: Project Analysis
 
+> **Week 1 · Analysis** · Status: completed
+
 ## Objective
 
 To understand the BloodLine project, its objectives, system requirements, and the overall problem of blood shortage prediction and donor management.
@@ -24,6 +26,13 @@ My work was primarily focused on:
 ## Key Learning
 
 The forecasting module should not work independently. The predicted demand must be compared with current blood inventory so that the system can identify whether a shortage is likely.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Project proposal | [BloodLine_Project_Proposal.pdf](../../project-proposal/BloodLine_Project_Proposal.pdf) |
+| Project-selection criteria | [criteria-for-project-selection.md](../../docs/criteria-for-project-selection.md) |
 
 ## Outcome
 

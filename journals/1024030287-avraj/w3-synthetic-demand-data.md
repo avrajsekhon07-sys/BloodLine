@@ -1,5 +1,7 @@
 # Week 3: Synthetic Blood-Demand Data Generation
 
+> **Week 3 · Data** · Status: completed
+
 ## Objective
 
 To generate realistic synthetic blood-demand data for developing and testing the forecasting module.
@@ -55,6 +57,12 @@ The data is stored with an `is_synthetic` flag and every page and API response t
 ## Key Learning
 
 A forecasting model can only be tested properly if the data contains realistic structure. Combining a per-group baseline with weekly, seasonal and random components produces data that behaves like real demand, including occasional unpredictable spikes that the models must cope with.
+
+## Evidence
+
+| Item | Link |
+|---|---|
+| Synthetic data generator | [synthetic_data.py](../../code/backend/app/services/synthetic_data.py) |
 
 ## Outcome
 
