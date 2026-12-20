@@ -9,7 +9,7 @@ Raw numbers: [`evaluation-results.json`](evaluation-results.json).
 ## Summary
 
 1. Best forecaster: SARIMA (1,0,1)(1,0,1,7) with mean MAE 1.07 units/day over 40 synthetic series (56-day holdout), 33.1% lower than the naive baseline (1.60).
-2. On the demo bank's 14-day holdout (the live Evaluation page protocol) the best is XGBoost (lags + calendar) (MAE 2.56 vs baseline 2.61, 2.1% lower).
+2. On the demo bank's 14-day holdout (the live Evaluation page's protocol) the best is XGBoost (lags + calendar) (MAE 2.56 vs baseline 2.61, 2.1% lower).
 3. Shortage flags reach F1 0.841 (precision 0.961, recall 0.747) on 720 simulated cases; donor matching passes every SRS rule check.
 
 ## 1. Forecast error
@@ -42,7 +42,7 @@ Mean MAE by blood group (bold = lowest):
 
 ### Demo bank (Patiala Central Blood Bank): 180 days, last 14 days held out
 
-This is the same data and protocol as the Evaluation page of the live demo.
+Same synthetic generator and 14-day protocol as the Evaluation page of the live demo (the live demo bank's history differs slightly).
 
 | Model | Mean MAE | Mean RMSE | Groups won | MAE vs baseline |
 |---|---:|---:|---:|---:|

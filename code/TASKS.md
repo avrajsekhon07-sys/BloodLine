@@ -12,9 +12,12 @@ own GitHub account, on a branch, through a pull request that another member revi
 | Frontend | Manya | `frontend/index.html`, `viz.js`, `sw.js` |
 
 ## Avraj: ML and DevOps
-- [ ] Confirm the Forecast page lists three models (baseline, exponential smoothing, SARIMA) with the real `statsmodels`; note any difference from the stand-in tests.
-- [ ] Write up the evaluation (MAE/RMSE, shortage precision/recall/F1, matching checks) from the Evaluation page.
-- [ ] Enable Actions on the fork, get `BloodLine CI` green on a pull request, protect `master`.
+- [x] Confirm the Forecast page lists the models with the real `statsmodels`: it now compares four (baseline, exponential smoothing, SARIMA, XGBoost) on the same holdout.
+- [x] Write up the evaluation (MAE/RMSE, shortage precision/recall/F1, matching checks): [`docs/evaluation-results.md`](../docs/evaluation-results.md), regenerated with `make evaluate`.
+- [x] Enable Actions and get `BloodLine CI` green on a pull request (`feature/resume-polish`).
+- [ ] Protect `master` (GitHub Settings → Branches: require the `BloodLine CI` checks and a review).
+- [x] XGBoost forecaster with TreeSHAP explanations ("Why this forecast?") and global feature importance.
+- [x] Keep the free-tier demo awake (`.github/workflows/keep-alive.yml`; UptimeRobot recommended in the runbook).
 
 ## Krish: Database
 - [ ] ER diagram and data dictionary for every table in `models.py`.

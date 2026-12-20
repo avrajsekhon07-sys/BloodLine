@@ -173,7 +173,7 @@ def render_summary(r) -> str:
         f"1. Best forecaster: {NAMES[rob['best_model']]} with mean MAE {rob['best_mean_mae']:.2f} units/day over "
         f"{r['robustness']['banks'] * 8} synthetic series ({r['robustness']['holdout_days']}-day holdout), "
         f"{rob['mae_reduction_vs_baseline_pct']}% lower than the naive baseline ({rob['baseline_mean_mae']:.2f}).",
-        f"2. On the demo bank's 14-day holdout (the live Evaluation page protocol) the best is {NAMES[demo['best_model']]} "
+        f"2. On the demo bank's 14-day holdout (the live Evaluation page's protocol) the best is {NAMES[demo['best_model']]} "
         f"(MAE {demo['best_mean_mae']:.2f} vs baseline {demo['baseline_mean_mae']:.2f}, "
         f"{demo['mae_reduction_vs_baseline_pct']}% lower).",
         f"3. Shortage flags reach F1 {sd['f1']} (precision {sd['precision']}, recall {sd['recall']}) on {sd['cases']} simulated "
@@ -247,7 +247,7 @@ Mean MAE by blood group (bold = lowest):
 
 ### Demo bank ({demo['bank']}): {demo['days_per_group']} days, last {demo['holdout_days']} days held out
 
-This is the same data and protocol as the Evaluation page of the live demo.
+Same synthetic generator and 14-day protocol as the Evaluation page of the live demo (the live demo bank's history differs slightly).
 
 {model_table(demo['forecast']['summary']['per_model'])}
 
