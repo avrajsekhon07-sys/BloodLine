@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .donor_matching import COMPATIBLE_DONORS, DONATION_COOLDOWN_DAYS, days_since, match_donors
+from . import xgb_forecast
 from .forecasting import backtest_metrics, sarima_evaluate, simple_exponential_smoothing
 from .risk import assess_risk
 
@@ -16,17 +17,24 @@ SRS_COMPATIBILITY = {
 }
 
 
-def forecast_table(series_by_group: dict, include_sarima: bool = False) -> dict:
+def forecast_table(series_by_group: dict, include_sarima: bool = False, include_xgboost: bool = False, holdout: int = 14,
+                   key_prefix=None) -> dict:
+    """Per blood group MAE/RMSE of every model on the same chronological holdout, and which one wins.
+    Series indexed by date give XGBoost real calendar features; otherwise days are assumed to end today."""
     rows = []
     for g, s in sorted(series_by_group.items()):
         if len(s) < 30:
             continue
-        m = backtest_metrics(s)
+        m = backtest_metrics(s, holdout=holdout)
         cands = [("naive_baseline", m["mae_baseline"], m["rmse_baseline"]), ("exp_smoothing", m["mae_ses"], m["rmse_ses"])]
         if include_sarima:
-            sar = sarima_evaluate(s, force=True)  # SARIMA was explicitly requested
+            sar = sarima_evaluate(s.reset_index(drop=True), holdout=holdout, force=True)  # SARIMA was explicitly requested
             if sar:
                 cands.append(("sarima", sar["mae"], sar["rmse"]))
+        if include_xgboost:
+            xg = xgb_forecast.evaluate(s, 7, holdout=holdout, key=(key_prefix, g) if key_prefix else None)
+            if xg["status"] == "ok":
+                cands.append(("xgboost", xg["mae"], xg["rmse"]))
         best = min(cands, key=lambda c: c[1])
         base = cands[0][1]
         rows.append({
@@ -41,8 +49,22 @@ def forecast_table(series_by_group: dict, include_sarima: bool = False) -> dict:
             "mean_mae_baseline": round(float(np.mean([r["models"][0]["mae"] for r in rows])), 2),
             "mean_mae_selected": round(float(np.mean([min(m["mae"] for m in r["models"]) for r in rows])), 2),
             "mean_rmse_selected": round(float(np.mean([next(m["rmse"] for m in r["models"] if m["name"] == r["selected"]) for r in rows])), 2),
+            "per_model": model_summary(rows),
         }
     return {"rows": rows, "summary": summary}
+
+
+def model_summary(rows: list) -> dict:
+    """Mean MAE/RMSE per model over the groups where every model ran, and how often each one won."""
+    names = [m["name"] for m in rows[0]["models"]] if rows else []
+    common = [r for r in rows if [m["name"] for m in r["models"]] == names]
+    out = {}
+    for n in names:
+        maes = [next(m["mae"] for m in r["models"] if m["name"] == n) for r in common]
+        rmses = [next(m["rmse"] for m in r["models"] if m["name"] == n) for r in common]
+        out[n] = {"mean_mae": round(float(np.mean(maes)), 3), "mean_rmse": round(float(np.mean(rmses)), 3),
+                  "wins": sum(r["selected"] == n for r in common), "groups": len(common)}
+    return out
 
 
 def shortage_detection(series_by_group: dict, multipliers=(0.7, 0.8, 0.9, 1.1, 1.2, 1.3), origins: int = 15, horizon: int = 7) -> dict:

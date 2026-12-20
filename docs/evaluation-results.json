@@ -1,0 +1,1316 @@
+{
+  "generated_at": "2026-12-20T06:08:01+00:00",
+  "data_note": "ALL DATA IS SYNTHETIC (simulated demand, fictional banks and donors). These numbers measure the pipeline on simulated data, not clinical or real-world accuracy.",
+  "runtime_seconds": 20.6,
+  "models": {
+    "naive_baseline": "Naive baseline (14-day mean)",
+    "exp_smoothing": "Exponential smoothing",
+    "sarima": "SARIMA (1,0,1)(1,0,1,7)",
+    "xgboost": "XGBoost (lags + calendar)"
+  },
+  "demo_bank": {
+    "bank": "Patiala Central Blood Bank",
+    "days_per_group": 180,
+    "holdout_days": 14,
+    "forecast": {
+      "rows": [
+        {
+          "blood_group": "A+",
+          "selected": "naive_baseline",
+          "backtest_days": 14,
+          "improvement_pct": 0.0,
+          "models": [
+            {
+              "name": "naive_baseline",
+              "mae": 4.55,
+              "rmse": 6.58
+            },
+            {
+              "name": "exp_smoothing",
+              "mae": 5.57,
+              "rmse": 7.44
+            },
+            {
+              "name": "sarima",
+              "mae": 5.17,
+              "rmse": 7.4
+            }
+          ]
+        },
+        {
+          "blood_group": "A-",
+          "selected": "sarima",
+          "backtest_days": 14,
+          "improvement_pct": 32.1,
+          "models": [
+            {
+              "name": "naive_baseline",
+              "mae": 1.6,
+              "rmse": 1.82
+            },
+            {
+              "name": "exp_smoothing",
+              "mae": 1.52,
+              "rmse": 1.89
+            },
+            {
+              "name": "sarima",
+              "mae": 1.09,
+              "rmse": 1.41
+            }
+          ]
+        },
+        {
+          "blood_group": "AB+",
+          "selected": "sarima",
+          "backtest_days": 14,
+          "improvement_pct": 24.9,
+          "models": [
+            {
+              "name": "naive_baseline",
+              "mae": 1.18,
+              "rmse": 1.34
+            },
+            {
+              "name": "exp_smoothing",
+              "mae": 1.1,
+              "rmse": 1.34
+            },
+            {
+              "name": "sarima",
+              "mae": 0.88,
+              "rmse": 1.12
+            }
+          ]
+        },
+        {
+          "blood_group": "AB-",
+          "selected": "sarima",
+          "backtest_days": 14,
+          "improvement_pct": 21.2,
+          "models": [
+            {
+              "name": "naive_baseline",
+              "mae": 0.54,
+              "rmse": 0.62
+            },
+            {
+              "name": "exp_smoothing",
+              "mae": 0.53,
+              "rmse": 0.66
+            },
+            {
+              "name": "sarima",
+              "mae": 0.43,
+              "rmse": 0.52
+            }
+          ]
+        },
+        {
+          "blood_group": "B+",
+          "selected": "naive_baseline",
+          "backtest_days": 14,
+          "improvement_pct": 0.0,
+          "models": [
+            {
+              "name": "naive_baseline",
+              "mae": 5.16,
+              "rmse": 8.98
+            },
+            {
+              "name": "exp_smoothing",
+              "mae": 5.89,
+              "rmse": 8.88
+            },
+            {
+              "name": "sarima",
+              "mae": 6.45,
+              "rmse": 10.01
+            }
+          ]
+        },
+        {
+          "blood_group": "B-",
+          "selected": "sarima",
+          "backtest_days": 14,
+          "improvement_pct": 30.3,
+          "models": [
+            {
+              "name": "naive_baseline",
+              "mae": 1.57,
+              "rmse": 2.82
+            },
+            {
+              "name": "exp_smoothing",
+              "mae": 1.41,
+              "rmse": 2.92
+            },
+            {
+              "name": "sarima",
+              "mae": 1.1,
+              "rmse": 2.43
+            }
+          ]
+        },
+        {
+          "blood_group": "O+",
+          "selected": "naive_baseline",
+          "backtest_days": 14,
+          "improvement_pct": 0.0,
+          "models": [
+            {
+              "name": "naive_baseline",
+              "mae": 4.83,
+              "rmse": 6.65
+            },
+            {
+              "name": "exp_smoothing",
+              "mae": 4.93,
+              "rmse": 6.93
+            },
+            {
+              "name": "sarima",
+              "mae": 5.22,
+              "rmse": 7.78
+            }
+          ]
+        },
+        {
+          "blood_group": "O-",
+          "selected": "sarima",
+          "backtest_days": 14,
+          "improvement_pct": 19.8,
+          "models": [
+            {
+              "name": "naive_baseline",
+              "mae": 1.48,
+              "rmse": 1.73
+            },
+            {
+              "name": "exp_smoothing",
+              "mae": 1.39,
+              "rmse": 1.66
+            },
+            {
+              "name": "sarima",
+              "mae": 1.19,
+              "rmse": 1.45
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "groups": 8,
+        "mean_mae_baseline": 2.61,
+        "mean_mae_selected": 2.4,
+        "mean_rmse_selected": 3.64,
+        "per_model": {
+          "naive_baseline": {
+            "mean_mae": 2.614,
+            "mean_rmse": 3.817,
+            "wins": 3,
+            "groups": 8
+          },
+          "exp_smoothing": {
+            "mean_mae": 2.792,
+            "mean_rmse": 3.965,
+            "wins": 0,
+            "groups": 8
+          },
+          "sarima": {
+            "mean_mae": 2.691,
+            "mean_rmse": 4.015,
+            "wins": 5,
+            "groups": 8
+          }
+        }
+      }
+    },
+    "headline": {
+      "best_model": "naive_baseline",
+      "best_mean_mae": 2.614,
+      "baseline_mean_mae": 2.614,
+      "mae_reduction_vs_baseline_pct": 0.0
+    }
+  },
+  "robustness": {
+    "banks": 5,
+    "days_per_group": 365,
+    "holdout_days": 56,
+    "start": "2025-01-01",
+    "rows": [
+      {
+        "blood_group": "A+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 40.6,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.85,
+            "rmse": 4.41
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.8,
+            "rmse": 4.33
+          },
+          {
+            "name": "sarima",
+            "mae": 1.7,
+            "rmse": 3.51
+          }
+        ],
+        "bank": "synthetic-bank-1"
+      },
+      {
+        "blood_group": "A-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 39.7,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.91,
+            "rmse": 1.13
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.98,
+            "rmse": 1.17
+          },
+          {
+            "name": "sarima",
+            "mae": 0.55,
+            "rmse": 0.74
+          }
+        ],
+        "bank": "synthetic-bank-1"
+      },
+      {
+        "blood_group": "AB+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 39.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.82,
+            "rmse": 1.02
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.84,
+            "rmse": 1.02
+          },
+          {
+            "name": "sarima",
+            "mae": 0.5,
+            "rmse": 0.67
+          }
+        ],
+        "bank": "synthetic-bank-1"
+      },
+      {
+        "blood_group": "AB-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 18.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.46,
+            "rmse": 0.75
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.5,
+            "rmse": 0.79
+          },
+          {
+            "name": "sarima",
+            "mae": 0.38,
+            "rmse": 0.68
+          }
+        ],
+        "bank": "synthetic-bank-1"
+      },
+      {
+        "blood_group": "B+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 32.7,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 3.05,
+            "rmse": 5.48
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 3.27,
+            "rmse": 5.59
+          },
+          {
+            "name": "sarima",
+            "mae": 2.05,
+            "rmse": 4.69
+          }
+        ],
+        "bank": "synthetic-bank-1"
+      },
+      {
+        "blood_group": "B-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 37.0,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.07,
+            "rmse": 1.7
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.08,
+            "rmse": 1.72
+          },
+          {
+            "name": "sarima",
+            "mae": 0.68,
+            "rmse": 1.48
+          }
+        ],
+        "bank": "synthetic-bank-1"
+      },
+      {
+        "blood_group": "O+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 41.5,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.77,
+            "rmse": 3.59
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.83,
+            "rmse": 3.49
+          },
+          {
+            "name": "sarima",
+            "mae": 1.62,
+            "rmse": 2.36
+          }
+        ],
+        "bank": "synthetic-bank-1"
+      },
+      {
+        "blood_group": "O-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 32.7,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.18,
+            "rmse": 1.71
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.26,
+            "rmse": 1.77
+          },
+          {
+            "name": "sarima",
+            "mae": 0.8,
+            "rmse": 1.33
+          }
+        ],
+        "bank": "synthetic-bank-1"
+      },
+      {
+        "blood_group": "A+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 41.3,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 3.21,
+            "rmse": 5.71
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 3.1,
+            "rmse": 5.59
+          },
+          {
+            "name": "sarima",
+            "mae": 1.88,
+            "rmse": 4.81
+          }
+        ],
+        "bank": "synthetic-bank-2"
+      },
+      {
+        "blood_group": "A-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 28.6,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.19,
+            "rmse": 1.9
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.27,
+            "rmse": 1.91
+          },
+          {
+            "name": "sarima",
+            "mae": 0.85,
+            "rmse": 1.71
+          }
+        ],
+        "bank": "synthetic-bank-2"
+      },
+      {
+        "blood_group": "AB+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 35.9,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.82,
+            "rmse": 1.03
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.85,
+            "rmse": 1.08
+          },
+          {
+            "name": "sarima",
+            "mae": 0.53,
+            "rmse": 0.9
+          }
+        ],
+        "bank": "synthetic-bank-2"
+      },
+      {
+        "blood_group": "AB-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 32.7,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.41,
+            "rmse": 0.5
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.41,
+            "rmse": 0.5
+          },
+          {
+            "name": "sarima",
+            "mae": 0.27,
+            "rmse": 0.36
+          }
+        ],
+        "bank": "synthetic-bank-2"
+      },
+      {
+        "blood_group": "B+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 24.3,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.36,
+            "rmse": 4.14
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.62,
+            "rmse": 4.36
+          },
+          {
+            "name": "sarima",
+            "mae": 1.79,
+            "rmse": 3.75
+          }
+        ],
+        "bank": "synthetic-bank-2"
+      },
+      {
+        "blood_group": "B-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 34.2,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.86,
+            "rmse": 1.21
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.92,
+            "rmse": 1.23
+          },
+          {
+            "name": "sarima",
+            "mae": 0.57,
+            "rmse": 1.16
+          }
+        ],
+        "bank": "synthetic-bank-2"
+      },
+      {
+        "blood_group": "O+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 36.9,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.85,
+            "rmse": 3.76
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.96,
+            "rmse": 3.63
+          },
+          {
+            "name": "sarima",
+            "mae": 1.8,
+            "rmse": 2.38
+          }
+        ],
+        "bank": "synthetic-bank-2"
+      },
+      {
+        "blood_group": "O-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 31.0,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.05,
+            "rmse": 1.35
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.08,
+            "rmse": 1.37
+          },
+          {
+            "name": "sarima",
+            "mae": 0.72,
+            "rmse": 1.01
+          }
+        ],
+        "bank": "synthetic-bank-2"
+      },
+      {
+        "blood_group": "A+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 36.3,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.31,
+            "rmse": 2.82
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.3,
+            "rmse": 2.88
+          },
+          {
+            "name": "sarima",
+            "mae": 1.47,
+            "rmse": 1.97
+          }
+        ],
+        "bank": "synthetic-bank-3"
+      },
+      {
+        "blood_group": "A-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 28.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.31,
+            "rmse": 2.08
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.4,
+            "rmse": 2.15
+          },
+          {
+            "name": "sarima",
+            "mae": 0.94,
+            "rmse": 1.8
+          }
+        ],
+        "bank": "synthetic-bank-3"
+      },
+      {
+        "blood_group": "AB+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 38.3,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.87,
+            "rmse": 1.43
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.82,
+            "rmse": 1.41
+          },
+          {
+            "name": "sarima",
+            "mae": 0.54,
+            "rmse": 1.24
+          }
+        ],
+        "bank": "synthetic-bank-3"
+      },
+      {
+        "blood_group": "AB-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 19.8,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.41,
+            "rmse": 0.7
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.46,
+            "rmse": 0.73
+          },
+          {
+            "name": "sarima",
+            "mae": 0.33,
+            "rmse": 0.63
+          }
+        ],
+        "bank": "synthetic-bank-3"
+      },
+      {
+        "blood_group": "B+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 34.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.34,
+            "rmse": 3.37
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.4,
+            "rmse": 3.34
+          },
+          {
+            "name": "sarima",
+            "mae": 1.54,
+            "rmse": 2.47
+          }
+        ],
+        "bank": "synthetic-bank-3"
+      },
+      {
+        "blood_group": "B-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 37.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.9,
+            "rmse": 1.41
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.93,
+            "rmse": 1.49
+          },
+          {
+            "name": "sarima",
+            "mae": 0.57,
+            "rmse": 1.28
+          }
+        ],
+        "bank": "synthetic-bank-3"
+      },
+      {
+        "blood_group": "O+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 28.4,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 3.04,
+            "rmse": 4.5
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 3.26,
+            "rmse": 4.8
+          },
+          {
+            "name": "sarima",
+            "mae": 2.18,
+            "rmse": 4.58
+          }
+        ],
+        "bank": "synthetic-bank-3"
+      },
+      {
+        "blood_group": "O-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 37.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.27,
+            "rmse": 1.71
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.31,
+            "rmse": 1.7
+          },
+          {
+            "name": "sarima",
+            "mae": 0.8,
+            "rmse": 1.3
+          }
+        ],
+        "bank": "synthetic-bank-3"
+      },
+      {
+        "blood_group": "A+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 28.2,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.49,
+            "rmse": 3.79
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.53,
+            "rmse": 3.87
+          },
+          {
+            "name": "sarima",
+            "mae": 1.79,
+            "rmse": 3.41
+          }
+        ],
+        "bank": "synthetic-bank-4"
+      },
+      {
+        "blood_group": "A-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 28.7,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.1,
+            "rmse": 1.73
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.16,
+            "rmse": 1.83
+          },
+          {
+            "name": "sarima",
+            "mae": 0.78,
+            "rmse": 1.48
+          }
+        ],
+        "bank": "synthetic-bank-4"
+      },
+      {
+        "blood_group": "AB+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 31.2,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.27,
+            "rmse": 2.14
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.39,
+            "rmse": 2.23
+          },
+          {
+            "name": "sarima",
+            "mae": 0.87,
+            "rmse": 1.92
+          }
+        ],
+        "bank": "synthetic-bank-4"
+      },
+      {
+        "blood_group": "AB-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 26.7,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.5,
+            "rmse": 0.76
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.54,
+            "rmse": 0.79
+          },
+          {
+            "name": "sarima",
+            "mae": 0.37,
+            "rmse": 0.71
+          }
+        ],
+        "bank": "synthetic-bank-4"
+      },
+      {
+        "blood_group": "B+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 18.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.16,
+            "rmse": 2.88
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.21,
+            "rmse": 2.99
+          },
+          {
+            "name": "sarima",
+            "mae": 1.77,
+            "rmse": 2.83
+          }
+        ],
+        "bank": "synthetic-bank-4"
+      },
+      {
+        "blood_group": "B-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 28.0,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.67,
+            "rmse": 0.88
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.74,
+            "rmse": 0.91
+          },
+          {
+            "name": "sarima",
+            "mae": 0.49,
+            "rmse": 0.65
+          }
+        ],
+        "bank": "synthetic-bank-4"
+      },
+      {
+        "blood_group": "O+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 33.7,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 3.44,
+            "rmse": 5.95
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 3.43,
+            "rmse": 5.98
+          },
+          {
+            "name": "sarima",
+            "mae": 2.28,
+            "rmse": 4.86
+          }
+        ],
+        "bank": "synthetic-bank-4"
+      },
+      {
+        "blood_group": "O-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 23.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.8,
+            "rmse": 3.14
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.0,
+            "rmse": 3.37
+          },
+          {
+            "name": "sarima",
+            "mae": 1.38,
+            "rmse": 3.03
+          }
+        ],
+        "bank": "synthetic-bank-4"
+      },
+      {
+        "blood_group": "A+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 30.2,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.55,
+            "rmse": 3.68
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.77,
+            "rmse": 3.67
+          },
+          {
+            "name": "sarima",
+            "mae": 1.78,
+            "rmse": 2.85
+          }
+        ],
+        "bank": "synthetic-bank-5"
+      },
+      {
+        "blood_group": "A-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 34.7,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.96,
+            "rmse": 1.37
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.02,
+            "rmse": 1.34
+          },
+          {
+            "name": "sarima",
+            "mae": 0.63,
+            "rmse": 1.07
+          }
+        ],
+        "bank": "synthetic-bank-5"
+      },
+      {
+        "blood_group": "AB+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 35.1,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.86,
+            "rmse": 1.12
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.88,
+            "rmse": 1.1
+          },
+          {
+            "name": "sarima",
+            "mae": 0.56,
+            "rmse": 0.77
+          }
+        ],
+        "bank": "synthetic-bank-5"
+      },
+      {
+        "blood_group": "AB-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 30.8,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.46,
+            "rmse": 0.6
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.44,
+            "rmse": 0.6
+          },
+          {
+            "name": "sarima",
+            "mae": 0.32,
+            "rmse": 0.54
+          }
+        ],
+        "bank": "synthetic-bank-5"
+      },
+      {
+        "blood_group": "B+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 36.3,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.53,
+            "rmse": 3.64
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 2.42,
+            "rmse": 3.65
+          },
+          {
+            "name": "sarima",
+            "mae": 1.61,
+            "rmse": 3.05
+          }
+        ],
+        "bank": "synthetic-bank-5"
+      },
+      {
+        "blood_group": "B-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 37.6,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 0.72,
+            "rmse": 0.96
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 0.75,
+            "rmse": 0.98
+          },
+          {
+            "name": "sarima",
+            "mae": 0.45,
+            "rmse": 0.65
+          }
+        ],
+        "bank": "synthetic-bank-5"
+      },
+      {
+        "blood_group": "O+",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 42.2,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 2.99,
+            "rmse": 4.01
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 3.07,
+            "rmse": 3.86
+          },
+          {
+            "name": "sarima",
+            "mae": 1.73,
+            "rmse": 2.35
+          }
+        ],
+        "bank": "synthetic-bank-5"
+      },
+      {
+        "blood_group": "O-",
+        "selected": "sarima",
+        "backtest_days": 56,
+        "improvement_pct": 24.8,
+        "models": [
+          {
+            "name": "naive_baseline",
+            "mae": 1.33,
+            "rmse": 2.21
+          },
+          {
+            "name": "exp_smoothing",
+            "mae": 1.39,
+            "rmse": 2.25
+          },
+          {
+            "name": "sarima",
+            "mae": 1.0,
+            "rmse": 1.94
+          }
+        ],
+        "bank": "synthetic-bank-5"
+      }
+    ],
+    "per_model": {
+      "naive_baseline": {
+        "mean_mae": 1.603,
+        "mean_rmse": 2.407,
+        "wins": 0,
+        "groups": 40
+      },
+      "exp_smoothing": {
+        "mean_mae": 1.66,
+        "mean_rmse": 2.437,
+        "wins": 0,
+        "groups": 40
+      },
+      "sarima": {
+        "mean_mae": 1.072,
+        "mean_rmse": 1.973,
+        "wins": 40,
+        "groups": 40
+      }
+    },
+    "headline": {
+      "best_model": "sarima",
+      "best_mean_mae": 1.072,
+      "baseline_mean_mae": 1.603,
+      "mae_reduction_vs_baseline_pct": 33.1
+    },
+    "shortage_detection": {
+      "cases": 3600,
+      "confusion": {
+        "tp": 1485,
+        "fp": 343,
+        "tn": 1457,
+        "fn": 315
+      },
+      "precision": 0.812,
+      "recall": 0.825,
+      "accuracy": 0.817,
+      "f1": 0.818,
+      "high_precision": 0.943,
+      "multipliers": [
+        0.7,
+        0.8,
+        0.9,
+        1.1,
+        1.2,
+        1.3
+      ],
+      "origins": 15,
+      "horizon_days": 7,
+      "protocol": "Forecast uses only earlier data (exponential smoothing). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded."
+    }
+  },
+  "shortage_detection": {
+    "cases": 720,
+    "confusion": {
+      "tp": 269,
+      "fp": 11,
+      "tn": 349,
+      "fn": 91
+    },
+    "precision": 0.961,
+    "recall": 0.747,
+    "accuracy": 0.858,
+    "f1": 0.841,
+    "high_precision": 1.0,
+    "multipliers": [
+      0.7,
+      0.8,
+      0.9,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "origins": 15,
+    "horizon_days": 7,
+    "protocol": "Forecast uses only earlier data (exponential smoothing). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded."
+  },
+  "matching": {
+    "targets_checked": 8,
+    "donors": 15,
+    "violations": 0,
+    "omissions": 0,
+    "compatibility_table_matches_srs": true,
+    "excluded_compatible_donors": {
+      "unavailable": 8,
+      "no_consent": 0,
+      "cooldown": 34
+    },
+    "passed": true,
+    "examples": []
+  },
+  "xgboost": {
+    "available": false,
+    "n_estimators": 150,
+    "max_depth": 3,
+    "features": [
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "lag_7",
+      "lag_14",
+      "roll_mean_7",
+      "roll_std_7",
+      "roll_mean_14",
+      "roll_std_14",
+      "day_of_week",
+      "is_weekend",
+      "month",
+      "day_of_month",
+      "is_holiday"
+    ],
+    "explanations": "TreeSHAP via booster.predict(pred_contribs=True)"
+  }
+}

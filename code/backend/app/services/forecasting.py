@@ -116,7 +116,7 @@ def sarima_evaluate(series: pd.Series, holdout: int = 14, force: bool = False, c
     n = len(values)
     if n < SARIMA_MIN_OBS or not sarima_available(force):
         return None
-    key = (n, round(float(values.sum()), 3), round(float(values[-1]), 3))
+    key = (n, round(float(values.sum()), 3), round(float(values[-1]), 3), holdout)
     if key in _sarima_cache:
         return _sarima_cache[key]
     if cached_only:  # pages covering many series use SARIMA only once the warm-up has fitted it

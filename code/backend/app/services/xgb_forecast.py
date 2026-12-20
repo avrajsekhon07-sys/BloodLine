@@ -221,7 +221,7 @@ def _fingerprint(v: np.ndarray, dates) -> tuple:
 
 def _get_or_fit(key, v, dates, holdout, cached_only):
     fp = _fingerprint(v, dates)
-    key = key if key is not None else fp
+    key = (key if key is not None else fp, holdout)
     now = time.time()
     with _lock:
         hit = _cache.get(key)

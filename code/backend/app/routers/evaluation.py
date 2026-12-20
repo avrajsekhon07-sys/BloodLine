@@ -21,6 +21,7 @@ router = APIRouter(prefix="/evaluation", tags=["evaluation"])
 def evaluation_report(
     blood_bank_id: Optional[str] = None,
     include_sarima: bool = True,
+    include_xgboost: bool = True,
     db: Session = Depends(get_db),
     user: models.UserAccount = Depends(auth.require_roles("blood_bank_manager", "system_admin")),
 ):
@@ -29,10 +30,12 @@ def evaluation_report(
         demo_scope.demand(db, user).filter(models.DemandHistory.blood_bank_id == bank.id)
         .order_by(models.DemandHistory.date).all()
     ) if bank else []
-    by = defaultdict(list)
+    by, dates = defaultdict(list), defaultdict(list)
     for r in rows:
-        by[getattr(r.blood_group, "value", r.blood_group)].append(r.units_demanded)
-    series = {g: pd.Series(v, dtype=float) for g, v in by.items()}
+        g = getattr(r.blood_group, "value", r.blood_group)
+        by[g].append(r.units_demanded)
+        dates[g].append(r.date)
+    series = {g: pd.Series(v, index=pd.to_datetime(dates[g]), dtype=float) for g, v in by.items()}
 
     donors = [
         {"donor_id": d.id, "full_name": d.user.full_name, "blood_group": d.blood_group.value,
@@ -50,7 +53,7 @@ def evaluation_report(
         "generated_at": datetime.utcnow().isoformat() + "Z",
         "bank": {"id": bank.id, "name": bank.name} if bank else None,
         "data_note": "Demand history is synthetic/simulated. These figures evaluate the pipeline, not clinical validity.",
-        "forecast": ev.forecast_table(series, include_sarima),
+        "forecast": ev.forecast_table(series, include_sarima, include_xgboost, key_prefix=bank.id if bank else None),
         "shortage_detection": ev.shortage_detection(series),
         "matching": ev.verify_matching(donors),
         "notifications": {

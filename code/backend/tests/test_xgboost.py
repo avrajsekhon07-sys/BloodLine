@@ -132,3 +132,13 @@ def test_model_cache_is_reused_per_series(xgb):
     xf.evaluate(df["units_demanded"], 7, dates=df["date"], key=("b", "A-"))
     hit = xf.evaluate(df["units_demanded"], 7, dates=df["date"], key=("b", "A-"), cached_only=True)
     assert hit["status"] == "ok"
+
+
+def test_evaluation_table_includes_xgboost_and_per_model_summary(xgb):
+    from app.services import evaluation as ev
+
+    series = {g: pd.Series(_frame(120, seed=k)["units_demanded"].to_numpy(), index=_frame(120)["date"]) for k, g in enumerate(["A+", "O-"])}
+    t = ev.forecast_table(series, include_xgboost=True)
+    assert all([m["name"] for m in r["models"]] == ["naive_baseline", "exp_smoothing", "xgboost"] for r in t["rows"])
+    pm = t["summary"]["per_model"]
+    assert set(pm) == {"naive_baseline", "exp_smoothing", "xgboost"} and sum(m["wins"] for m in pm.values()) == 2
