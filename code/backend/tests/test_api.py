@@ -126,6 +126,16 @@ def test_demo_accounts_lists_all_donors_and_can_be_disabled(client, monkeypatch)
     assert client.get("/auth/demo-accounts").status_code == 404
 
 
+def test_local_one_click_demo_login_works_with_seeded_accounts(client):
+    """`app.seed` accounts are ordinary (is_demo=False); the one-click token must still be accepted."""
+    r = client.post("/auth/demo-login", json={"email": "manager@bloodline.demo"})
+    assert r.status_code == 200 and r.json()["is_demo"] is False
+    h = {"Authorization": "Bearer " + r.json()["access_token"]}
+    me = client.get("/auth/me", headers=h)
+    assert me.status_code == 200 and me.json()["role"] == "blood_bank_manager"
+    assert client.get(f"/risk/{me.json()['blood_bank_id']}", headers=h).status_code == 200
+
+
 def test_auth_me_returns_bank_for_staff(client):
     me = client.get("/auth/me", headers=login(client, "inventory@bloodline.demo")).json()
     assert me["role"] == "inventory_staff" and me["blood_bank_id"]
