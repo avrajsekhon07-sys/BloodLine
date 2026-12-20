@@ -21,21 +21,29 @@ import secrets
 import sys
 import tempfile
 import time
+import warnings
 import zlib
-from collections import defaultdict
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parents[1]
 REPO = BACKEND.parents[1]
 sys.path.insert(0, str(BACKEND))
 
-# Throwaway database only: never touch a developer or production database.
-_db = tempfile.NamedTemporaryFile(suffix="-bloodline-eval.db", delete=False)
-os.environ["DATABASE_URL"] = f"sqlite:///{_db.name}"
+# Throwaway database only: never touch a developer or production database. Worker processes (which
+# re-import this file) inherit BLOODLINE_EVAL_DB and reuse the same file instead of creating another.
+if "BLOODLINE_EVAL_DB" not in os.environ:
+    _tmp = tempfile.NamedTemporaryFile(suffix="-bloodline-eval.db", delete=False)
+    _tmp.close()
+    os.environ["BLOODLINE_EVAL_DB"] = _tmp.name
+_DB_PATH = os.environ["BLOODLINE_EVAL_DB"]
+os.environ["DATABASE_URL"] = f"sqlite:///{_DB_PATH}"
 os.environ["BLOODLINE_ALLOW_DESTRUCTIVE_SEED"] = "1"
 os.environ.setdefault("BLOODLINE_LOCAL_DEMO_PASSWORD", secrets.token_urlsafe(24))
 os.environ["BLOODLINE_XGBOOST_BACKGROUND"] = "0"
 os.environ.pop("BLOODLINE_ENV", None)
+warnings.filterwarnings("ignore")  # statsmodels convergence chatter, here and in the worker processes
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -50,6 +58,9 @@ ROBUST_BANKS = 5
 ROBUST_DAYS = 365
 ROBUST_HOLDOUT = 56
 ROBUST_START = "2025-01-01"  # fixed so the robustness numbers are reproducible
+# Shortage scoring re-runs the app's full model selection at every origin (~1 s each), so series are
+# spread over worker processes. BLOODLINE_EVAL_WORKERS=1 runs everything in this process.
+WORKERS = max(1, int(os.getenv("BLOODLINE_EVAL_WORKERS", str(min(os.cpu_count() or 1, 6)))))
 NAMES = {"naive_baseline": "Naive baseline (14-day mean)", "exp_smoothing": "Exponential smoothing",
          "sarima": "SARIMA (1,0,1)(1,0,1,7)", "xgboost": "XGBoost (lags + calendar)"}
 
@@ -93,6 +104,37 @@ def robustness_series():
     return out
 
 
+class _Inline:
+    """Stand-in for a process pool when BLOODLINE_EVAL_WORKERS=1."""
+    map = staticmethod(map)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def tuning_summary(tuning: list) -> dict:
+    if not tuning:
+        return {"series": 0}
+    tuned = [t for t in tuning if t["tuned"]]
+    return {
+        "series": len(tuning), "tuned": len(tuned),
+        "objective": dict(Counter(t["objective"].replace("reg:", "") for t in tuned).most_common()),
+        "max_depth": dict(sorted(Counter(t["max_depth"] for t in tuned).items())),
+        "eta": dict(sorted(Counter(t["eta"] for t in tuned).items())),
+        "median_trees": int(np.median([t["trees"] for t in tuned])) if tuned else None,
+    }
+
+
+def counts(d) -> str:
+    """{'absoluteerror': 40, 'squarederror': 8} -> 'absolute error (40), squared error (8)'."""
+    if not d:
+        return "—"
+    return ", ".join(f"{str(k).replace('error', ' error')} ({v})" for k, v in d.items())
+
+
 def pct(a, b):
     return round(100 * (a - b) / a, 1) if a else None
 
@@ -115,7 +157,6 @@ def main():
     bank_name, series, donors = seeded_demo()
 
     demo_fc = ev.forecast_table(series, include_sarima=True, include_xgboost=True, holdout=14, key_prefix="demo")
-    shortage = ev.shortage_detection(series)
     matching = ev.verify_matching(donors)
 
     robust = robustness_series()
@@ -126,7 +167,14 @@ def main():
         for r in t["rows"]:
             robust_rows.append({**r, "bank": f"synthetic-bank-{b + 1}"})
     robust_summary = ev.model_summary(robust_rows)
-    robust_shortage = ev.shortage_detection({f"{k[0]}-{k[1]}": s for k, s in robust.items()})
+    tuning = [e["tuning"] for e in xgb_forecast._cache.values() if e.get("tuning")]
+
+    robust_by_name = {f"{k[0]}-{k[1]}": s for k, s in robust.items()}
+    with ProcessPoolExecutor(max_workers=WORKERS) if WORKERS > 1 else _Inline() as pool:
+        shortage = ev.shortage_detection(series, model="selected", map_fn=pool.map)
+        robust_shortage = ev.shortage_detection(robust_by_name, model="selected", map_fn=pool.map)
+    shortage_fast = ev.shortage_detection(series)
+    robust_shortage_fast = ev.shortage_detection(robust_by_name)
 
     results = {
         "generated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
@@ -142,12 +190,16 @@ def main():
             "banks": ROBUST_BANKS, "days_per_group": ROBUST_DAYS, "holdout_days": ROBUST_HOLDOUT, "start": ROBUST_START,
             "rows": robust_rows, "per_model": robust_summary, "headline": headline(robust_summary),
             "shortage_detection": robust_shortage,
+            "shortage_detection_exp_smoothing": robust_shortage_fast,
         },
         "shortage_detection": shortage,
+        "shortage_detection_exp_smoothing": shortage_fast,
         "matching": matching,
-        "xgboost": {"available": xgb_forecast.available(), "n_estimators": xgb_forecast.N_ESTIMATORS,
-                    "max_depth": xgb_forecast.PARAMS["max_depth"], "features": xgb_forecast.FEATURES,
-                    "explanations": "TreeSHAP via booster.predict(pred_contribs=True)"},
+        "xgboost": {"available": xgb_forecast.available(), "max_trees": xgb_forecast.MAX_ROUNDS,
+                    "grid": xgb_forecast.GRID, "validation_days": xgb_forecast.VALIDATION_DAYS,
+                    "default_trees": xgb_forecast.N_ESTIMATORS, "features": xgb_forecast.FEATURES,
+                    "explanations": "TreeSHAP via booster.predict(pred_contribs=True)",
+                    "chosen_settings": tuning_summary(tuning)},
     }
     results["runtime_seconds"] = round(time.time() - t0, 1)
 
@@ -157,7 +209,7 @@ def main():
     print(render_summary(results))
     print(f"Wrote docs/evaluation-results.md and docs/evaluation-results.json in {results['runtime_seconds']} s.")
     try:
-        os.unlink(_db.name)
+        os.unlink(_DB_PATH)
     except OSError:
         pass
 
@@ -176,8 +228,8 @@ def render_summary(r) -> str:
         f"2. On the demo bank's 14-day holdout (the live Evaluation page's protocol) the best is {NAMES[demo['best_model']]} "
         f"(MAE {demo['best_mean_mae']:.2f} vs baseline {demo['baseline_mean_mae']:.2f}, "
         f"{demo['mae_reduction_vs_baseline_pct']}% lower).",
-        f"3. Shortage flags reach F1 {sd['f1']} (precision {sd['precision']}, recall {sd['recall']}) on {sd['cases']} simulated "
-        f"cases; donor matching {'passes' if r['matching']['passed'] else 'FAILS'} every SRS rule check.",
+        f"3. Shortage flags, forecast with the app's own model selection, reach F1 {sd['f1']} (precision {sd['precision']}, "
+        f"recall {sd['recall']}) on {sd['cases']} simulated demo-bank cases; donor matching {'passes' if r['matching']['passed'] else 'FAILS'} every SRS rule check.",
     ]
     return "\n".join(lines)
 
@@ -209,6 +261,10 @@ def render_md(r) -> str:
     demo, rob, sd, mt = r["demo_bank"], r["robustness"], r["shortage_detection"], r["matching"]
     names = [n for n in NAMES if n in demo["forecast"]["summary"]["per_model"]]
     cm, rcm = sd["confusion"], rob["shortage_detection"]["confusion"]
+    sdf, rsdf = r["shortage_detection_exp_smoothing"], rob["shortage_detection_exp_smoothing"]
+    used = lambda d: ", ".join(f"{NAMES[k].split(' (')[0]} {v}" for k, v in d["models_used"].items())
+    xg = r["xgboost"]
+    cs = xg["chosen_settings"]
     by_group = defaultdict(lambda: defaultdict(list))
     for row in rob["rows"]:
         for m in row["models"]:
@@ -257,14 +313,23 @@ Two weeks per group is a small sample, so ranks on the demo bank can differ from
 
 ## 2. Shortage-risk detection
 
-For each forecast origin the 7-day demand is forecast from earlier data only (exponential smoothing, as in the
-app's evaluation), then the LOW / MODERATE / HIGH rule is applied with stock simulated at 0.7× to 1.3× of the
-demand that actually followed (historical stock is not recorded). A case is flagged when the rule says MODERATE or HIGH.
+For each of the last {sd['origins']} forecast origins per series, the 7-day demand is forecast from earlier data only
+**with the same model selection the app uses for risk**: baseline, exponential smoothing, SARIMA and tuned XGBoost
+are compared on a 14-day backtest ending at the origin, and the lowest-MAE model forecasts. The LOW / MODERATE / HIGH
+rule is then applied with stock simulated at 0.7× to 1.3× of the demand that actually followed (historical stock is
+not recorded). A case is flagged when the rule says MODERATE or HIGH.
 
 | Dataset | Cases | Precision | Recall | F1 | Accuracy | TP / FP / FN / TN |
 |---|---:|---:|---:|---:|---:|---|
 | Demo bank | {sd['cases']} | {sd['precision']} | {sd['recall']} | {sd['f1']} | {sd['accuracy']} | {cm['tp']} / {cm['fp']} / {cm['fn']} / {cm['tn']} |
 | Robustness set | {rob['shortage_detection']['cases']} | {rob['shortage_detection']['precision']} | {rob['shortage_detection']['recall']} | {rob['shortage_detection']['f1']} | {rob['shortage_detection']['accuracy']} | {rcm['tp']} / {rcm['fp']} / {rcm['fn']} / {rcm['tn']} |
+
+Models chosen at the forecast origins: demo bank {used(sd)}; robustness set {used(rob['shortage_detection'])}.
+
+For comparison, the fast check the live Evaluation page runs (exponential smoothing at every origin, since re-running
+model selection {sd['origins']} times per group is too slow for the free server) gives F1 {sdf['f1']} on the demo bank
+(precision {sdf['precision']}, recall {sdf['recall']}) and F1 {rsdf['f1']} on the robustness set
+(precision {rsdf['precision']}, recall {rsdf['recall']}).
 
 ## 3. Donor matching rule checks
 
@@ -281,7 +346,14 @@ on the {mt['donors']} seeded synthetic donors.
 
 ## XGBoost model
 
-{r['xgboost']['n_estimators']} trees, depth {r['xgboost']['max_depth']}, one thread. Features: {', '.join('`' + f + '`' for f in r['xgboost']['features'])}.
+One thread, at most {xg['max_trees']} trees of depth 2 to 4. Features: {', '.join('`' + f + '`' for f in xg['features'])}.
+
+**Tuning without leakage.** For every series the training objective (squared or absolute error), tree depth (2, 3, 4)
+and learning rate (0.05, 0.1) are chosen on the last {xg['validation_days']} days of the *training* data, with early
+stopping setting the tree count. The holdout window that the tables above score is never seen while tuning.
+Series too short for a validation slice keep the defaults ({xg['default_trees']} trees, depth 3, squared error).
+Settings chosen across the {cs.get('series', 0)} evaluated series: objective {counts(cs.get('objective'))};
+depth {counts(cs.get('max_depth'))}; learning rate {counts(cs.get('eta'))}; median {cs.get('median_trees')} trees (number of series in brackets).
 Explanations: {r['xgboost']['explanations']} (no `shap` dependency); the Forecast page shows the top five
 contributions and the global feature importance.
 """

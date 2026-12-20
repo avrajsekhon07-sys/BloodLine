@@ -126,6 +126,26 @@ def test_holdout_error_ignores_data_after_the_window(xgb):
     assert b["eval"]["mae"] > a["eval"]["mae"]
 
 
+def test_tuning_never_sees_the_holdout(xgb):
+    # Settings are chosen on a validation slice of the training data, so rewriting every holdout day
+    # must leave the chosen objective, depth, learning rate and tree count unchanged.
+    df = _frame(200)
+    v = df["units_demanded"].to_numpy()
+    a = xf.fit(v, df["date"], holdout=14)
+    shocked = v.copy()
+    shocked[-14:] = shocked[-14:] * 3 + 40
+    b = xf.fit(shocked, df["date"], holdout=14)
+    assert a["tuning"]["tuned"] and a["tuning"] == b["tuning"]
+    assert a["tuning"]["objective"] in ("reg:squarederror", "reg:absoluteerror")
+    assert a["tuning"]["trees"] <= xf.MAX_ROUNDS and a["tuning"]["max_depth"] <= 4
+
+
+def test_short_series_uses_default_settings(xgb):
+    df = _frame(xf.XGB_MIN_OBS)
+    r = xf.fit(df["units_demanded"].to_numpy(), df["date"], holdout=14)
+    assert r is not None and r["tuning"]["tuned"] is False and r["tuning"]["trees"] == xf.N_ESTIMATORS
+
+
 def test_model_cache_is_reused_per_series(xgb):
     df = _frame()
     xf.evaluate(df["units_demanded"], 7, dates=df["date"], key=("b", "A-"))

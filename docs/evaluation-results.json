@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-20T06:21:24+00:00",
+  "generated_at": "2026-12-20T07:26:43+00:00",
   "data_note": "ALL DATA IS SYNTHETIC (simulated demand, fictional banks and donors). These numbers measure the pipeline on simulated data, not clinical or real-world accuracy.",
-  "runtime_seconds": 29.5,
+  "runtime_seconds": 179.6,
   "models": {
     "naive_baseline": "Naive baseline (14-day mean)",
     "exp_smoothing": "Exponential smoothing",
@@ -37,8 +37,8 @@
             },
             {
               "name": "xgboost",
-              "mae": 5.15,
-              "rmse": 6.81
+              "mae": 4.84,
+              "rmse": 6.62
             }
           ]
         },
@@ -46,7 +46,7 @@
           "blood_group": "A-",
           "selected": "xgboost",
           "backtest_days": 14,
-          "improvement_pct": 40.7,
+          "improvement_pct": 32.9,
           "models": [
             {
               "name": "naive_baseline",
@@ -65,8 +65,8 @@
             },
             {
               "name": "xgboost",
-              "mae": 0.95,
-              "rmse": 1.15
+              "mae": 1.07,
+              "rmse": 1.34
             }
           ]
         },
@@ -74,7 +74,7 @@
           "blood_group": "AB+",
           "selected": "xgboost",
           "backtest_days": 14,
-          "improvement_pct": 36.2,
+          "improvement_pct": 28.7,
           "models": [
             {
               "name": "naive_baseline",
@@ -93,8 +93,8 @@
             },
             {
               "name": "xgboost",
-              "mae": 0.75,
-              "rmse": 0.94
+              "mae": 0.84,
+              "rmse": 1.1
             }
           ]
         },
@@ -102,7 +102,7 @@
           "blood_group": "AB-",
           "selected": "xgboost",
           "backtest_days": 14,
-          "improvement_pct": 32.3,
+          "improvement_pct": 36.5,
           "models": [
             {
               "name": "naive_baseline",
@@ -121,8 +121,8 @@
             },
             {
               "name": "xgboost",
-              "mae": 0.37,
-              "rmse": 0.46
+              "mae": 0.34,
+              "rmse": 0.44
             }
           ]
         },
@@ -149,8 +149,8 @@
             },
             {
               "name": "xgboost",
-              "mae": 5.57,
-              "rmse": 8.87
+              "mae": 5.46,
+              "rmse": 9.58
             }
           ]
         },
@@ -177,8 +177,8 @@
             },
             {
               "name": "xgboost",
-              "mae": 1.28,
-              "rmse": 2.41
+              "mae": 1.38,
+              "rmse": 2.66
             }
           ]
         },
@@ -205,8 +205,8 @@
             },
             {
               "name": "xgboost",
-              "mae": 5.24,
-              "rmse": 8.16
+              "mae": 5.27,
+              "rmse": 7.96
             }
           ]
         },
@@ -214,7 +214,7 @@
           "blood_group": "O-",
           "selected": "xgboost",
           "backtest_days": 14,
-          "improvement_pct": 21.2,
+          "improvement_pct": 32.0,
           "models": [
             {
               "name": "naive_baseline",
@@ -233,8 +233,8 @@
             },
             {
               "name": "xgboost",
-              "mae": 1.17,
-              "rmse": 1.52
+              "mae": 1.01,
+              "rmse": 1.25
             }
           ]
         }
@@ -243,7 +243,7 @@
         "groups": 8,
         "mean_mae_baseline": 2.61,
         "mean_mae_selected": 2.36,
-        "mean_rmse_selected": 3.59,
+        "mean_rmse_selected": 3.6,
         "per_model": {
           "naive_baseline": {
             "mean_mae": 2.614,
@@ -264,8 +264,8 @@
             "groups": 8
           },
           "xgboost": {
-            "mean_mae": 2.56,
-            "mean_rmse": 3.79,
+            "mean_mae": 2.526,
+            "mean_rmse": 3.869,
             "wins": 4,
             "groups": 8
           }
@@ -274,9 +274,9 @@
     },
     "headline": {
       "best_model": "xgboost",
-      "best_mean_mae": 2.56,
+      "best_mean_mae": 2.526,
       "baseline_mean_mae": 2.614,
-      "mae_reduction_vs_baseline_pct": 2.1
+      "mae_reduction_vs_baseline_pct": 3.4
     }
   },
   "robustness": {
@@ -308,8 +308,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.96,
-            "rmse": 3.37
+            "mae": 1.86,
+            "rmse": 3.39
           }
         ],
         "bank": "synthetic-bank-1"
@@ -337,8 +337,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.57,
-            "rmse": 0.76
+            "mae": 0.58,
+            "rmse": 0.73
           }
         ],
         "bank": "synthetic-bank-1"
@@ -366,8 +366,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.56,
-            "rmse": 0.82
+            "mae": 0.53,
+            "rmse": 0.74
           }
         ],
         "bank": "synthetic-bank-1"
@@ -395,8 +395,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.41,
-            "rmse": 0.72
+            "mae": 0.38,
+            "rmse": 0.68
           }
         ],
         "bank": "synthetic-bank-1"
@@ -424,8 +424,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 2.28,
-            "rmse": 4.83
+            "mae": 2.13,
+            "rmse": 4.76
           }
         ],
         "bank": "synthetic-bank-1"
@@ -453,7 +453,7 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.79,
+            "mae": 0.7,
             "rmse": 1.49
           }
         ],
@@ -461,9 +461,9 @@
       },
       {
         "blood_group": "O+",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 41.5,
+        "improvement_pct": 42.6,
         "models": [
           {
             "name": "naive_baseline",
@@ -482,17 +482,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.91,
-            "rmse": 2.86
+            "mae": 1.59,
+            "rmse": 2.31
           }
         ],
         "bank": "synthetic-bank-1"
       },
       {
         "blood_group": "O-",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 32.7,
+        "improvement_pct": 35.4,
         "models": [
           {
             "name": "naive_baseline",
@@ -511,8 +511,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.88,
-            "rmse": 1.32
+            "mae": 0.76,
+            "rmse": 1.24
           }
         ],
         "bank": "synthetic-bank-1"
@@ -540,8 +540,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 2.1,
-            "rmse": 4.88
+            "mae": 1.95,
+            "rmse": 4.87
           }
         ],
         "bank": "synthetic-bank-2"
@@ -569,8 +569,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.42,
-            "rmse": 2.05
+            "mae": 0.88,
+            "rmse": 1.77
           }
         ],
         "bank": "synthetic-bank-2"
@@ -598,8 +598,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.64,
-            "rmse": 0.9
+            "mae": 0.6,
+            "rmse": 0.91
           }
         ],
         "bank": "synthetic-bank-2"
@@ -627,17 +627,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.29,
-            "rmse": 0.39
+            "mae": 0.31,
+            "rmse": 0.4
           }
         ],
         "bank": "synthetic-bank-2"
       },
       {
         "blood_group": "B+",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 24.3,
+        "improvement_pct": 25.1,
         "models": [
           {
             "name": "naive_baseline",
@@ -656,17 +656,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 2.19,
-            "rmse": 4.06
+            "mae": 1.77,
+            "rmse": 3.68
           }
         ],
         "bank": "synthetic-bank-2"
       },
       {
         "blood_group": "B-",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 34.2,
+        "improvement_pct": 36.6,
         "models": [
           {
             "name": "naive_baseline",
@@ -685,8 +685,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.78,
-            "rmse": 1.29
+            "mae": 0.55,
+            "rmse": 1.1
           }
         ],
         "bank": "synthetic-bank-2"
@@ -714,8 +714,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 2.25,
-            "rmse": 3.06
+            "mae": 1.94,
+            "rmse": 2.64
           }
         ],
         "bank": "synthetic-bank-2"
@@ -724,7 +724,7 @@
         "blood_group": "O-",
         "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 37.0,
+        "improvement_pct": 39.5,
         "models": [
           {
             "name": "naive_baseline",
@@ -743,7 +743,7 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.66,
+            "mae": 0.63,
             "rmse": 0.86
           }
         ],
@@ -772,17 +772,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.59,
-            "rmse": 2.04
+            "mae": 1.53,
+            "rmse": 2.06
           }
         ],
         "bank": "synthetic-bank-3"
       },
       {
         "blood_group": "A-",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 28.1,
+        "improvement_pct": 29.2,
         "models": [
           {
             "name": "naive_baseline",
@@ -801,8 +801,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.04,
-            "rmse": 1.91
+            "mae": 0.93,
+            "rmse": 1.79
           }
         ],
         "bank": "synthetic-bank-3"
@@ -830,17 +830,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.73,
-            "rmse": 1.4
+            "mae": 0.57,
+            "rmse": 1.23
           }
         ],
         "bank": "synthetic-bank-3"
       },
       {
         "blood_group": "AB-",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 19.8,
+        "improvement_pct": 25.1,
         "models": [
           {
             "name": "naive_baseline",
@@ -859,8 +859,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.36,
-            "rmse": 0.64
+            "mae": 0.3,
+            "rmse": 0.59
           }
         ],
         "bank": "synthetic-bank-3"
@@ -888,17 +888,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.9,
-            "rmse": 2.88
+            "mae": 1.86,
+            "rmse": 2.64
           }
         ],
         "bank": "synthetic-bank-3"
       },
       {
         "blood_group": "B-",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 37.1,
+        "improvement_pct": 37.6,
         "models": [
           {
             "name": "naive_baseline",
@@ -917,17 +917,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.58,
-            "rmse": 1.12
+            "mae": 0.56,
+            "rmse": 1.19
           }
         ],
         "bank": "synthetic-bank-3"
       },
       {
         "blood_group": "O+",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 28.4,
+        "improvement_pct": 31.5,
         "models": [
           {
             "name": "naive_baseline",
@@ -946,8 +946,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 3.04,
-            "rmse": 5.2
+            "mae": 2.08,
+            "rmse": 4.32
           }
         ],
         "bank": "synthetic-bank-3"
@@ -975,17 +975,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.04,
-            "rmse": 1.61
+            "mae": 0.87,
+            "rmse": 1.35
           }
         ],
         "bank": "synthetic-bank-3"
       },
       {
         "blood_group": "A+",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 28.2,
+        "improvement_pct": 31.0,
         "models": [
           {
             "name": "naive_baseline",
@@ -1004,8 +1004,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.86,
-            "rmse": 3.28
+            "mae": 1.72,
+            "rmse": 3.2
           }
         ],
         "bank": "synthetic-bank-4"
@@ -1033,17 +1033,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.95,
-            "rmse": 1.57
+            "mae": 0.84,
+            "rmse": 1.53
           }
         ],
         "bank": "synthetic-bank-4"
       },
       {
         "blood_group": "AB+",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 31.2,
+        "improvement_pct": 37.2,
         "models": [
           {
             "name": "naive_baseline",
@@ -1062,8 +1062,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.96,
-            "rmse": 1.78
+            "mae": 0.8,
+            "rmse": 1.87
           }
         ],
         "bank": "synthetic-bank-4"
@@ -1091,7 +1091,7 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.42,
+            "mae": 0.38,
             "rmse": 0.74
           }
         ],
@@ -1120,17 +1120,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.88,
-            "rmse": 2.87
+            "mae": 1.98,
+            "rmse": 3.01
           }
         ],
         "bank": "synthetic-bank-4"
       },
       {
         "blood_group": "B-",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 28.0,
+        "improvement_pct": 29.2,
         "models": [
           {
             "name": "naive_baseline",
@@ -1149,8 +1149,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.71,
-            "rmse": 1.05
+            "mae": 0.48,
+            "rmse": 0.65
           }
         ],
         "bank": "synthetic-bank-4"
@@ -1178,17 +1178,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 2.87,
-            "rmse": 5.55
+            "mae": 2.68,
+            "rmse": 5.33
           }
         ],
         "bank": "synthetic-bank-4"
       },
       {
         "blood_group": "O-",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 23.1,
+        "improvement_pct": 24.5,
         "models": [
           {
             "name": "naive_baseline",
@@ -1207,17 +1207,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.57,
-            "rmse": 3.07
+            "mae": 1.36,
+            "rmse": 2.92
           }
         ],
         "bank": "synthetic-bank-4"
       },
       {
         "blood_group": "A+",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 30.2,
+        "improvement_pct": 34.0,
         "models": [
           {
             "name": "naive_baseline",
@@ -1236,8 +1236,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.9,
-            "rmse": 2.95
+            "mae": 1.68,
+            "rmse": 2.79
           }
         ],
         "bank": "synthetic-bank-5"
@@ -1265,8 +1265,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.76,
-            "rmse": 1.17
+            "mae": 0.64,
+            "rmse": 1.06
           }
         ],
         "bank": "synthetic-bank-5"
@@ -1294,17 +1294,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.7,
-            "rmse": 0.97
+            "mae": 0.57,
+            "rmse": 0.77
           }
         ],
         "bank": "synthetic-bank-5"
       },
       {
         "blood_group": "AB-",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 30.8,
+        "improvement_pct": 35.4,
         "models": [
           {
             "name": "naive_baseline",
@@ -1323,8 +1323,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.44,
-            "rmse": 0.58
+            "mae": 0.29,
+            "rmse": 0.5
           }
         ],
         "bank": "synthetic-bank-5"
@@ -1352,8 +1352,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.89,
-            "rmse": 3.15
+            "mae": 2.02,
+            "rmse": 3.14
           }
         ],
         "bank": "synthetic-bank-5"
@@ -1381,17 +1381,17 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.01,
-            "rmse": 1.35
+            "mae": 0.45,
+            "rmse": 0.6
           }
         ],
         "bank": "synthetic-bank-5"
       },
       {
         "blood_group": "O+",
-        "selected": "sarima",
+        "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 42.2,
+        "improvement_pct": 45.9,
         "models": [
           {
             "name": "naive_baseline",
@@ -1410,8 +1410,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 1.93,
-            "rmse": 2.76
+            "mae": 1.62,
+            "rmse": 2.26
           }
         ],
         "bank": "synthetic-bank-5"
@@ -1420,7 +1420,7 @@
         "blood_group": "O-",
         "selected": "xgboost",
         "backtest_days": 56,
-        "improvement_pct": 26.9,
+        "improvement_pct": 32.5,
         "models": [
           {
             "name": "naive_baseline",
@@ -1439,8 +1439,8 @@
           },
           {
             "name": "xgboost",
-            "mae": 0.97,
-            "rmse": 1.92
+            "mae": 0.9,
+            "rmse": 1.95
           }
         ],
         "bank": "synthetic-bank-5"
@@ -1462,13 +1462,13 @@
       "sarima": {
         "mean_mae": 1.072,
         "mean_rmse": 1.973,
-        "wins": 38,
+        "wins": 23,
         "groups": 40
       },
       "xgboost": {
-        "mean_mae": 1.27,
-        "mean_rmse": 2.131,
-        "wins": 2,
+        "mean_mae": 1.107,
+        "mean_rmse": 1.977,
+        "wins": 17,
         "groups": 40
       }
     },
@@ -1479,6 +1479,38 @@
       "mae_reduction_vs_baseline_pct": 33.1
     },
     "shortage_detection": {
+      "cases": 3600,
+      "confusion": {
+        "tp": 1308,
+        "fp": 27,
+        "tn": 1773,
+        "fn": 492
+      },
+      "precision": 0.98,
+      "recall": 0.727,
+      "accuracy": 0.856,
+      "f1": 0.835,
+      "high_precision": 1.0,
+      "multipliers": [
+        0.7,
+        0.8,
+        0.9,
+        1.1,
+        1.2,
+        1.3
+      ],
+      "origins": 15,
+      "horizon_days": 7,
+      "model": "selected",
+      "models_used": {
+        "sarima": 306,
+        "xgboost": 273,
+        "exp_smoothing": 12,
+        "naive_baseline": 9
+      },
+      "protocol": "Forecast uses only earlier data and the same model selection the app uses for risk (baseline, exponential smoothing, SARIMA and tuned XGBoost compared on a 14-day backtest; lowest MAE wins). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded."
+    },
+    "shortage_detection_exp_smoothing": {
       "cases": 3600,
       "confusion": {
         "tp": 1485,
@@ -1501,10 +1533,45 @@
       ],
       "origins": 15,
       "horizon_days": 7,
-      "protocol": "Forecast uses only earlier data (exponential smoothing). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded."
+      "model": "exp_smoothing",
+      "models_used": {
+        "exp_smoothing": 600
+      },
+      "protocol": "Forecast uses only earlier data (exponential smoothing, a fast check). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded."
     }
   },
   "shortage_detection": {
+    "cases": 720,
+    "confusion": {
+      "tp": 250,
+      "fp": 1,
+      "tn": 359,
+      "fn": 110
+    },
+    "precision": 0.996,
+    "recall": 0.694,
+    "accuracy": 0.846,
+    "f1": 0.818,
+    "high_precision": 1.0,
+    "multipliers": [
+      0.7,
+      0.8,
+      0.9,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "origins": 15,
+    "horizon_days": 7,
+    "model": "selected",
+    "models_used": {
+      "xgboost": 67,
+      "sarima": 52,
+      "naive_baseline": 1
+    },
+    "protocol": "Forecast uses only earlier data and the same model selection the app uses for risk (baseline, exponential smoothing, SARIMA and tuned XGBoost compared on a 14-day backtest; lowest MAE wins). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded."
+  },
+  "shortage_detection_exp_smoothing": {
     "cases": 720,
     "confusion": {
       "tp": 269,
@@ -1527,7 +1594,11 @@
     ],
     "origins": 15,
     "horizon_days": 7,
-    "protocol": "Forecast uses only earlier data (exponential smoothing). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded."
+    "model": "exp_smoothing",
+    "models_used": {
+      "exp_smoothing": 120
+    },
+    "protocol": "Forecast uses only earlier data (exponential smoothing, a fast check). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded."
   },
   "matching": {
     "targets_checked": 8,
@@ -1545,8 +1616,71 @@
   },
   "xgboost": {
     "available": true,
-    "n_estimators": 150,
-    "max_depth": 3,
+    "max_trees": 200,
+    "grid": [
+      {
+        "objective": "reg:squarederror",
+        "max_depth": 2,
+        "eta": 0.05
+      },
+      {
+        "objective": "reg:squarederror",
+        "max_depth": 2,
+        "eta": 0.1
+      },
+      {
+        "objective": "reg:squarederror",
+        "max_depth": 3,
+        "eta": 0.05
+      },
+      {
+        "objective": "reg:squarederror",
+        "max_depth": 3,
+        "eta": 0.1
+      },
+      {
+        "objective": "reg:squarederror",
+        "max_depth": 4,
+        "eta": 0.05
+      },
+      {
+        "objective": "reg:squarederror",
+        "max_depth": 4,
+        "eta": 0.1
+      },
+      {
+        "objective": "reg:absoluteerror",
+        "max_depth": 2,
+        "eta": 0.05
+      },
+      {
+        "objective": "reg:absoluteerror",
+        "max_depth": 2,
+        "eta": 0.1
+      },
+      {
+        "objective": "reg:absoluteerror",
+        "max_depth": 3,
+        "eta": 0.05
+      },
+      {
+        "objective": "reg:absoluteerror",
+        "max_depth": 3,
+        "eta": 0.1
+      },
+      {
+        "objective": "reg:absoluteerror",
+        "max_depth": 4,
+        "eta": 0.05
+      },
+      {
+        "objective": "reg:absoluteerror",
+        "max_depth": 4,
+        "eta": 0.1
+      }
+    ],
+    "validation_days": 42,
+    "default_trees": 150,
     "features": [
       "lag_1",
       "lag_2",
@@ -1563,6 +1697,24 @@
       "day_of_month",
       "is_holiday"
     ],
-    "explanations": "TreeSHAP via booster.predict(pred_contribs=True)"
+    "explanations": "TreeSHAP via booster.predict(pred_contribs=True)",
+    "chosen_settings": {
+      "series": 48,
+      "tuned": 48,
+      "objective": {
+        "absoluteerror": 40,
+        "squarederror": 8
+      },
+      "max_depth": {
+        "2": 32,
+        "3": 9,
+        "4": 7
+      },
+      "eta": {
+        "0.05": 19,
+        "0.1": 29
+      },
+      "median_trees": 66
+    }
   }
 }

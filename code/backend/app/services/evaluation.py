@@ -67,34 +67,77 @@ def model_summary(rows: list) -> dict:
     return out
 
 
-def shortage_detection(series_by_group: dict, multipliers=(0.7, 0.8, 0.9, 1.1, 1.2, 1.3), origins: int = 15, horizon: int = 7) -> dict:
+SHORTAGE_MODELS = ("exp_smoothing", "selected")
+_SHORTAGE_PROTOCOL = {
+    "exp_smoothing": "Forecast uses only earlier data (exponential smoothing, a fast check). ",
+    "selected": "Forecast uses only earlier data and the same model selection the app uses for risk (baseline, "
+                "exponential smoothing, SARIMA and tuned XGBoost compared on a 14-day backtest; lowest MAE wins). ",
+}
+
+
+def _dates_of(s: pd.Series) -> pd.DatetimeIndex:
+    if isinstance(s.index, pd.DatetimeIndex):
+        return s.index
+    return pd.date_range(end=pd.Timestamp.today().normalize(), periods=len(s), freq="D")
+
+
+def _shortage_counts(s: pd.Series, multipliers, origins: int, horizon: int, model: str) -> dict:
+    """Confusion counts for one series (see shortage_detection). Top-level so it can run in a worker process."""
+    from .forecasting import forecast_demand
+
+    c = {"tp": 0, "fp": 0, "tn": 0, "fn": 0, "high_n": 0, "high_hit": 0, "models": {}}
+    v = s.to_numpy(float)
+    n = len(v)
+    if n < horizon + origins + 15:
+        return c
+    dates = _dates_of(s)
+    for t in range(n - horizon - origins + 1, n - horizon + 1):
+        if model == "selected":
+            f = forecast_demand(pd.DataFrame({"date": dates[:t], "units_demanded": v[:t]}), horizon,
+                                force_sarima=True, use_xgboost=True)
+            pred, used = f["predicted_units"], f["model_name"]
+        else:
+            pred, used = round(simple_exponential_smoothing(pd.Series(v[:t])) * horizon, 1), "exp_smoothing"
+        c["models"][used] = c["models"].get(used, 0) + 1
+        actual = float(v[t:t + horizon].sum())
+        for m in multipliers:
+            stock = int(round(m * actual))
+            truth = actual > stock
+            level = assess_risk(stock, pred)["risk_level"]
+            flagged = level != "LOW"
+            c["tp"] += truth and flagged
+            c["fp"] += (not truth) and flagged
+            c["fn"] += truth and not flagged
+            c["tn"] += (not truth) and not flagged
+            if level == "HIGH":
+                c["high_n"] += 1
+                c["high_hit"] += truth
+    return c
+
+
+def shortage_detection(series_by_group: dict, multipliers=(0.7, 0.8, 0.9, 1.1, 1.2, 1.3), origins: int = 15, horizon: int = 7,
+                       model: str = "exp_smoothing", map_fn=map) -> dict:
     """How well do forecast + the risk rule flag real shortages?
 
     For each blood group and each of the last `origins` forecast origins t, forecast the next `horizon`
     days from data BEFORE t only, then compare with what actually happened. Historical stock is not
     recorded, so stock is simulated as a multiple of the actual demand: below 1x is a true shortage,
-    above 1x is not. A case is 'flagged' when the rule says MODERATE or HIGH."""
-    tp = fp = tn = fn = high_n = high_hit = 0
-    for g, s in series_by_group.items():
-        v = s.to_numpy(float)
-        n = len(v)
-        if n < horizon + origins + 15:
-            continue
-        for t in range(n - horizon - origins + 1, n - horizon + 1):
-            pred = round(simple_exponential_smoothing(pd.Series(v[:t])) * horizon, 1)
-            actual = float(v[t:t + horizon].sum())
-            for m in multipliers:
-                stock = int(round(m * actual))
-                truth = actual > stock
-                level = assess_risk(stock, pred)["risk_level"]
-                flagged = level != "LOW"
-                tp += truth and flagged
-                fp += (not truth) and flagged
-                fn += truth and not flagged
-                tn += (not truth) and not flagged
-                if level == "HIGH":
-                    high_n += 1
-                    high_hit += truth
+    above 1x is not. A case is 'flagged' when the rule says MODERATE or HIGH.
+
+    model="selected" forecasts with the app's own model selection at every origin (about a second per
+    origin, so the offline script uses it); "exp_smoothing" is the fast check used by the live page.
+    `map_fn` lets the offline script spread series over worker processes."""
+    if model not in SHORTAGE_MODELS:
+        raise ValueError(f"model must be one of {SHORTAGE_MODELS}")
+    series = [s for _, s in sorted(series_by_group.items())]
+    k = len(series)
+    parts = list(map_fn(_shortage_counts, series, [multipliers] * k, [origins] * k, [horizon] * k, [model] * k))
+    tot = {key: sum(p[key] for p in parts) for key in ("tp", "fp", "tn", "fn", "high_n", "high_hit")}
+    used = {}
+    for p in parts:
+        for name, cnt in p["models"].items():
+            used[name] = used.get(name, 0) + cnt
+    tp, fp, tn, fn = tot["tp"], tot["fp"], tot["tn"], tot["fn"]
     total = tp + fp + tn + fn
     div = lambda a, b: round(a / b, 3) if b else None
     p, r = div(tp, tp + fp), div(tp, tp + fn)
@@ -102,8 +145,9 @@ def shortage_detection(series_by_group: dict, multipliers=(0.7, 0.8, 0.9, 1.1, 1
         "cases": int(total), "confusion": {"tp": int(tp), "fp": int(fp), "tn": int(tn), "fn": int(fn)},
         "precision": p, "recall": r, "accuracy": div(tp + tn, total),
         "f1": round(2 * p * r / (p + r), 3) if p and r else None,
-        "high_precision": div(high_hit, high_n), "multipliers": list(multipliers), "origins": origins, "horizon_days": horizon,
-        "protocol": "Forecast uses only earlier data (exponential smoothing). Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded.",
+        "high_precision": div(tot["high_hit"], tot["high_n"]), "multipliers": list(multipliers), "origins": origins,
+        "horizon_days": horizon, "model": model, "models_used": dict(sorted(used.items(), key=lambda kv: -kv[1])),
+        "protocol": _SHORTAGE_PROTOCOL[model] + "Stock is simulated at 0.7x to 1.3x of actual demand because historical stock isn't recorded.",
     }
 
 

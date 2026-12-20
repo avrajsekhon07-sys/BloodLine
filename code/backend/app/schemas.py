@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from typing import Optional, List
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr
 
 
 # ---- Auth ----
@@ -66,6 +66,9 @@ class DemandPoint(BaseModel):
 
 
 class ForecastOut(BaseModel):
+    # model_name/baseline_model_name are API fields, not Pydantic internals.
+    model_config = ConfigDict(protected_namespaces=())
+
     blood_group: str
     model_name: str
     horizon_days: int

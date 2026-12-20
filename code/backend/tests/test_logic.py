@@ -248,6 +248,17 @@ def test_shortage_detection_counts_and_sanity():
     sd = ev.shortage_detection(_by_group())
     assert sd["cases"] == 3 * 15 * 6 and sum(sd["confusion"].values()) == sd["cases"]
     assert 0 <= sd["precision"] <= 1 and 0 <= sd["recall"] <= 1 and sd["accuracy"] > 0.6  # smooth weekly demand is easy to flag
+    assert sd["model"] == "exp_smoothing" and sd["models_used"] == {"exp_smoothing": 3 * 15}
+
+
+def test_shortage_detection_with_the_apps_model_selection(monkeypatch):
+    monkeypatch.setenv("BLOODLINE_SARIMA", "0")  # keep it quick; selection still covers every enabled model
+    sd = ev.shortage_detection(_by_group(), origins=3, model="selected")
+    assert sd["model"] == "selected" and sd["cases"] == 3 * 3 * 6 and sum(sd["models_used"].values()) == 3 * 3
+    assert set(sd["models_used"]) <= {"naive_baseline", "exp_smoothing", "sarima", "xgboost"}
+    assert "same model selection the app uses" in sd["protocol"]
+    with pytest.raises(ValueError):
+        ev.shortage_detection(_by_group(), model="nope")
 
 
 def _donors():

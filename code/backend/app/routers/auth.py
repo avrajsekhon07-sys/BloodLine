@@ -147,7 +147,9 @@ def demo_login(payload: schemas.DemoLoginRequest, request: Request, db: Session 
     ratelimit.limiter.reset(ip, payload.email)
     audit.log(db, user.id, "demo_login", payload.email)
     db.commit()
+    # The token carries the account's own demo flag: production only reaches here for is_demo accounts,
+    # while local `app.seed` accounts are ordinary ones and get-current-user rejects a mismatched flag.
     token = auth.create_access_token(
-        {"sub": user.id, "demo": True}, expires_delta=timedelta(minutes=30)
+        {"sub": user.id, "demo": bool(user.is_demo)}, expires_delta=timedelta(minutes=30)
     )
-    return schemas.LoginResponse(access_token=token, role=user.role.name.value, full_name=user.full_name, is_demo=True)
+    return schemas.LoginResponse(access_token=token, role=user.role.name.value, full_name=user.full_name, is_demo=bool(user.is_demo))
