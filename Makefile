@@ -56,3 +56,16 @@ $(ICONS_FOLDER)/simple/%.svg: $(ICONS_FOLDER)/simple
 $(ICONS_FOLDER)/simple $(ICONS_FOLDER) :
 	mkdir -p $(@)
 ### ---------------------------------------------------
+
+### ---------------------------------------------------
+### Model evaluation (synthetic data)
+### ---------------------------------------------------
+# Seeds a throwaway SQLite database with synthetic data, compares the forecasting models
+# (baseline, exponential smoothing, SARIMA, XGBoost), checks shortage flags and donor matching,
+# and writes docs/evaluation-results.{md,json}.  Usage: make evaluate [PYTHON=path/to/python]
+PYTHON		?= python3
+evaluate : SHELL := /bin/sh
+evaluate :
+	cd code/backend && $(PYTHON) scripts/run_evaluation.py
+
+.PHONY : evaluate

@@ -278,7 +278,15 @@ def test_safe_bootstrap_is_idempotent_and_additive(client):
     assert client.get("/admin/users", headers=admin_headers).status_code == 200
     assert client.get("/inventory?blood_bank_id=" + synthetic_bank_id, headers=admin_headers).status_code == 200
     assert client.get("/risk/" + synthetic_bank_id, headers=admin_headers).status_code == 200
-    assert client.get("/forecast/" + synthetic_bank_id + "/A+", headers=admin_headers).status_code == 200
+    fc = client.get("/forecast/" + synthetic_bank_id + "/A+", headers=admin_headers)
+    assert fc.status_code == 200
+    body = fc.json()  # the XGBoost fields are always present; filled only when the model ran
+    assert {"xgboost_status", "explanation", "feature_importance", "candidates"} <= set(body)
+    if body["xgboost_status"] == "ok":
+        assert "xgboost" in [c["name"] for c in body["candidates"]]
+        assert len(body["explanation"]["top_contributions"]) == 5 and body["feature_importance"]
+    else:
+        assert body["explanation"] is None
     assert client.get("/regional/overview", headers=admin_headers).status_code == 200
 
 
@@ -435,3 +443,9 @@ def test_donor_can_delete_only_own_notification(client):
     assert client.delete(f"/notifications/{nid}", headers=m).status_code == 403  # staff cannot
     assert client.delete(f"/notifications/{nid}", headers=owner).status_code == 200
     assert all(n["id"] != nid for n in client.get("/notifications/me", headers=owner).json())
+
+
+def test_health_is_cheap_and_answers_get_and_head(client):
+    # Used by Render, the keep-alive workflow and uptime monitors (UptimeRobot probes with HEAD).
+    assert client.get("/health").json() == {"status": "ok"}
+    assert client.head("/health").status_code == 200

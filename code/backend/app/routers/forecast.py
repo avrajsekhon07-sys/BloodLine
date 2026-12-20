@@ -32,7 +32,9 @@ def get_forecast(
         raise HTTPException(400, "Not enough demand history to forecast (need at least 20 days). Run the safe `python -m app.bootstrap` command to add synthetic demand history.")
 
     df = pd.DataFrame([{"date": r.date, "units_demanded": r.units_demanded} for r in rows])
-    result = forecast_demand(df, horizon_days=horizon_days, force_sarima=True)  # one group: always compare SARIMA
+    # One group: always compare SARIMA, and train XGBoost now if it is not cached yet.
+    result = forecast_demand(df, horizon_days=horizon_days, force_sarima=True, use_xgboost=True,
+                             series_key=(blood_bank_id, blood_group))
 
     # persist the prediction so it's auditable
     pred = models.Prediction(
@@ -61,4 +63,7 @@ def get_forecast(
         rmse_candidate=result.get("rmse_candidate"),
         backtest_days=result.get("backtest_days"),
         candidates=result.get("candidates"),
+        xgboost_status=result.get("xgboost_status"),
+        explanation=result.get("explanation"),
+        feature_importance=result.get("feature_importance"),
     )

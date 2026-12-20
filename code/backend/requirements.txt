@@ -14,3 +14,8 @@ statsmodels>=0.14.2,<0.15
 scipy>=1.11
 alembic>=1.13,<2
 pywebpush>=1.14,<3
+# XGBoost forecaster. xgboost-cpu is the small CPU-only build (about 6 MB wheel vs 58 MB) and is what the
+# Docker image and CI install; it ships Linux and Windows wheels only, so macOS uses the regular package
+# (needs `brew install libomp`). The app falls back to the other models if it cannot be imported.
+xgboost-cpu==3.4.1; sys_platform != "darwin"
+xgboost==3.4.1; sys_platform == "darwin"

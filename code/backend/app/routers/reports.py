@@ -59,7 +59,8 @@ def reports_summary(
         demand_summary[bg] = round(sum(values) / len(values), 1)
 
         df = pd.DataFrame([{"date": r.date, "units_demanded": r.units_demanded} for r in demand_rows])
-        forecast = forecast_demand(df, horizon_days=7)
+        forecast = forecast_demand(df, horizon_days=7, use_xgboost=True, xgboost_cached_only=True,
+                                   series_key=(blood_bank_id, bg))  # many series: XGBoost from cache (trained in the background)
         forecast_summary[bg] = forecast["predicted_units"]
 
         risk = assess_risk(inv.quantity_units, forecast["predicted_units"])
