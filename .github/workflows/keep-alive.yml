@@ -1,0 +1,28 @@
+name: Keep demo awake
+# Render's free web services sleep after ~15 minutes without traffic. This pings the API health check
+# and the static frontend every 10 minutes so the public demo answers quickly.
+# GitHub may delay or skip scheduled runs under load, so also use an external monitor
+# (see docs/deployment-render.md, "Keeping the demo awake").
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      API_URL: ${{ vars.BLOODLINE_API_URL || 'https://bloodline-avrajsekhon-api.onrender.com' }}
+      UI_URL: ${{ vars.BLOODLINE_UI_URL || 'https://bloodline-avrajsekhon-ui.onrender.com' }}
+    steps:
+      - name: Ping API /health
+        run: curl -fsS --retry 5 --retry-delay 20 --retry-all-errors --max-time 90 -o /dev/null -w "API %{http_code} in %{time_total}s\n" "${API_URL%/}/health"
+      - name: Ping frontend
+        run: curl -fsS --retry 5 --retry-delay 20 --retry-all-errors --max-time 90 -o /dev/null -w "UI %{http_code} in %{time_total}s\n" "${UI_URL%/}/"

@@ -49,6 +49,15 @@ The original demo picker is separate from the real administrator login. To enabl
 
 Never run `python -m app.seed` against a production database: it drops mapped tables. It now refuses `BLOODLINE_ENV=production`, non-SQLite database URLs, and runs without explicit `BLOODLINE_ALLOW_DESTRUCTIVE_SEED=1`; bootstrap does not call that script. Do not load real donor or patient information into this academic prototype.
 
+## Keeping the demo awake
+
+Render Free web services sleep after about 15 minutes without traffic, and the first request afterwards waits 30 to 60 seconds while the container starts. Two free measures keep the public demo responsive:
+
+1. **GitHub Actions keep-alive** (`.github/workflows/keep-alive.yml`). Every 10 minutes it requests the API's `GET /health` and the static frontend's root, retrying up to five times so a cold start does not fail the run. It reads the URLs from the repository variables `BLOODLINE_API_URL` and `BLOODLINE_UI_URL` (Settings → Secrets and variables → Actions → Variables) and falls back to the live demo URLs. Scheduled workflows run only on the default branch, can be delayed by several minutes when GitHub is busy, and GitHub disables them after 60 days without repository activity; use **Run workflow** on the Actions tab to trigger it by hand.
+2. **External uptime monitor (recommended).** Because the GitHub schedule is best-effort, also create a free [UptimeRobot](https://uptimerobot.com) HTTP(s) monitor for `https://<api-host>/health` with a 5-minute interval. `/health` answers both `GET` and `HEAD` and does no database or model work, so frequent pings are cheap.
+
+Keeping a free service awake uses its monthly free instance hours; one always-on web service fits within Render's free allowance at the time of writing, but check the current limits before adding more services.
+
 ## Persistence and operations
 
 Keep the API container filesystem out of persistent data storage. Do not point production at SQLite or a container-local file. Configure backups/retention available on the selected database plan. `DATABASE_URL` should be kept private. Render Free Web Services can make outbound PostgreSQL connections to an external provider such as Neon; this uses public internet bandwidth and is subject to Render's free-service limits. It does not require a Render Postgres service. Render Free Web Services sleep after inactivity and are intended for preview/hobby use, not durable production workloads.

@@ -81,8 +81,10 @@ app.include_router(evaluation.router)
 app.include_router(demo.router)
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
+    """Liveness probe for Render, the keep-alive workflow and uptime monitors. Deliberately cheap:
+    no database query and no model work, so pinging it every few minutes costs almost nothing."""
     return {"status": "ok"}
 
 

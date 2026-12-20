@@ -435,3 +435,9 @@ def test_donor_can_delete_only_own_notification(client):
     assert client.delete(f"/notifications/{nid}", headers=m).status_code == 403  # staff cannot
     assert client.delete(f"/notifications/{nid}", headers=owner).status_code == 200
     assert all(n["id"] != nid for n in client.get("/notifications/me", headers=owner).json())
+
+
+def test_health_is_cheap_and_answers_get_and_head(client):
+    # Used by Render, the keep-alive workflow and uptime monitors (UptimeRobot probes with HEAD).
+    assert client.get("/health").json() == {"status": "ok"}
+    assert client.head("/health").status_code == 200
