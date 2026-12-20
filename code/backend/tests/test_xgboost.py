@@ -79,9 +79,8 @@ def test_cached_only_never_blocks_on_training():
 # ---------------------------------------------------------------- model (needs xgboost)
 @pytest.fixture
 def xgb():
-    pytest.importorskip("xgboost")
-    if not xf.available():
-        pytest.skip("xgboost native library not loadable here")
+    if not xf.available():  # also covers a present package whose native library cannot load (no OpenMP)
+        pytest.skip("xgboost is not importable here")
     xf.clear_cache()
     yield
     xf.clear_cache()

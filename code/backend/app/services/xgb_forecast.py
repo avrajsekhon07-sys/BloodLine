@@ -281,11 +281,11 @@ def evaluate(series: pd.Series, horizon: int = 7, dates=None, key=None, holdout:
     or {"status": <reason>} when XGBoost cannot be used, so callers can fall back."""
     if not enabled():
         return {"status": "disabled"}
-    if not available():
-        return {"status": "unavailable"}
     v = np.asarray(series, dtype=float)
     if len(v) < XGB_MIN_OBS:
         return {"status": "insufficient_history", "min_days": XGB_MIN_OBS}
+    if not available():
+        return {"status": "unavailable"}
     if horizon > MAX_HORIZON:
         return {"status": "horizon_too_long"}
     d = _dates_for(pd.Series(v, index=series.index) if isinstance(series, pd.Series) else pd.Series(v), dates)
