@@ -107,7 +107,11 @@ def headline(per_model: dict) -> dict:
 def main():
     t0 = time.time()
     if not xgb_forecast.available():
-        print("WARNING: xgboost is not importable here; results will not include the XGBoost model.", file=sys.stderr)
+        msg = ("xgboost is not importable here (BLOODLINE_XGBOOST=0, package missing, or on macOS no OpenMP: "
+               "`brew install libomp`), so the results would leave out the XGBoost model.")
+        if os.getenv("BLOODLINE_EVAL_ALLOW_NO_XGBOOST") != "1":
+            sys.exit("ERROR: " + msg + " Set BLOODLINE_EVAL_ALLOW_NO_XGBOOST=1 to write results without it.")
+        print("WARNING: " + msg, file=sys.stderr)
     bank_name, series, donors = seeded_demo()
 
     demo_fc = ev.forecast_table(series, include_sarima=True, include_xgboost=True, holdout=14, key_prefix="demo")
