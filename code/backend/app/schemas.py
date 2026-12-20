@@ -79,6 +79,9 @@ class ForecastOut(BaseModel):
     rmse_candidate: Optional[float] = None
     backtest_days: Optional[int] = None
     candidates: Optional[List[dict]] = None  # every model compared: name, mae, rmse, predicted_units, selected
+    xgboost_status: Optional[str] = None  # ok | disabled | unavailable | insufficient_history | training | failed
+    explanation: Optional[dict] = None  # XGBoost TreeSHAP: top feature contributions to this forecast
+    feature_importance: Optional[List[dict]] = None  # XGBoost global importance (mean |contribution|)
 
 
 class RiskOut(BaseModel):

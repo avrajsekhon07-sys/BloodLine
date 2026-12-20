@@ -38,7 +38,8 @@ def get_risk_overview(
             continue
 
         df = pd.DataFrame([{"date": r.date, "units_demanded": r.units_demanded} for r in demand_rows])
-        forecast = forecast_demand(df, horizon_days=7)
+        forecast = forecast_demand(df, horizon_days=7, use_xgboost=True, xgboost_cached_only=True,
+                                   series_key=(blood_bank_id, getattr(inv.blood_group, "value", inv.blood_group)))  # many series: XGBoost from cache (trained in the background)
         risk = assess_risk(inv.quantity_units, forecast["predicted_units"])
 
         recent = (

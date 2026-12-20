@@ -147,9 +147,9 @@ def sarima_evaluate(series: pd.Series, holdout: int = 14, force: bool = False, c
     return out
 
 
-# On equal backtest MAE, prefer exponential smoothing, then the baseline, then SARIMA
-# (this keeps the earlier two-model behaviour unchanged when SARIMA is unavailable).
-_TIE_ORDER = {"exp_smoothing": 0, "naive_baseline": 1, SARIMA_NAME: 2}
+# On equal backtest MAE, prefer exponential smoothing, then the baseline, then SARIMA, then XGBoost
+# (simpler models win ties; this keeps the earlier behaviour unchanged when the others are unavailable).
+_TIE_ORDER = {"exp_smoothing": 0, "naive_baseline": 1, SARIMA_NAME: 2, "xgboost": 3}
 
 
 def select_model(candidates: list) -> dict:
@@ -161,13 +161,20 @@ def select_model(candidates: list) -> dict:
 
 
 def forecast_demand(df: pd.DataFrame, horizon_days: int = 7, use_sarima: bool = True, force_sarima: bool = False,
-                    sarima_cached_only: bool = False) -> dict:
+                    sarima_cached_only: bool = False, use_xgboost: bool = False, xgboost_cached_only: bool = False,
+                    series_key=None) -> dict:
     """
     df: DataFrame with columns [date, units_demanded].
     Compares a moving-average baseline, simple exponential smoothing and (when
     statsmodels is installed) SARIMA on the same chronological backtest, then
     forecasts with the model that has the lowest MAE. All candidates and their
     MAE/RMSE are returned so the choice is explainable.
+
+    With use_xgboost the XGBoost regressor (app.services.xgb_forecast) joins the
+    comparison when BLOODLINE_XGBOOST is on and there are enough days; its TreeSHAP
+    explanation and feature importance are returned as `explanation` and
+    `feature_importance`. `series_key` (e.g. (bank_id, blood_group)) names its cache
+    entry; xgboost_cached_only trains in the background instead of blocking.
     """
     df = df.sort_values("date")
     series = df["units_demanded"]
@@ -189,6 +196,16 @@ def forecast_demand(df: pd.DataFrame, horizon_days: int = 7, use_sarima: bool = 
     if sar is not None:
         candidates.append({"name": SARIMA_NAME, "mae": sar["mae"], "rmse": sar["rmse"],
                            "total": float(sar["forecast"][:horizon_days].sum())})
+
+    xgb = {"status": "not_requested"}
+    if use_xgboost:
+        from . import xgb_forecast
+
+        xgb = xgb_forecast.evaluate(series.reset_index(drop=True), horizon_days, dates=df["date"].tolist(),
+                                    key=series_key, cached_only=xgboost_cached_only)
+        if xgb["status"] == "ok":
+            candidates.append({"name": xgb_forecast.NAME, "mae": xgb["mae"], "rmse": xgb["rmse"],
+                               "total": float(xgb["forecast"].sum())})
 
     chosen = select_model(candidates)
     improvement_pct = None
@@ -213,4 +230,7 @@ def forecast_demand(df: pd.DataFrame, horizon_days: int = 7, use_sarima: bool = 
              "predicted_units": round(c["total"], 1), "selected": c["name"] == chosen["name"]}
             for c in candidates
         ],
+        "xgboost_status": xgb["status"],
+        "explanation": xgb.get("explanation"),
+        "feature_importance": xgb.get("feature_importance"),
     }

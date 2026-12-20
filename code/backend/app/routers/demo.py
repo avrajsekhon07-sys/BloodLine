@@ -69,7 +69,7 @@ def what_if(
         if len(rows) < 20:
             continue
         df = pd.DataFrame([{"date": r.date, "units_demanded": r.units_demanded} for r in rows])
-        base = forecast_demand(df, 7)["predicted_units"]
+        base = forecast_demand(df, 7, use_xgboost=True, xgboost_cached_only=True, series_key=(bank.id, g))["predicted_units"]
         scen = round(base * (1 + demand_change_pct / 100), 1)
         risk = assess_risk(qty, scen)
         out.append({

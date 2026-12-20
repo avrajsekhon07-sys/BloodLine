@@ -278,7 +278,15 @@ def test_safe_bootstrap_is_idempotent_and_additive(client):
     assert client.get("/admin/users", headers=admin_headers).status_code == 200
     assert client.get("/inventory?blood_bank_id=" + synthetic_bank_id, headers=admin_headers).status_code == 200
     assert client.get("/risk/" + synthetic_bank_id, headers=admin_headers).status_code == 200
-    assert client.get("/forecast/" + synthetic_bank_id + "/A+", headers=admin_headers).status_code == 200
+    fc = client.get("/forecast/" + synthetic_bank_id + "/A+", headers=admin_headers)
+    assert fc.status_code == 200
+    body = fc.json()  # the XGBoost fields are always present; filled only when the model ran
+    assert {"xgboost_status", "explanation", "feature_importance", "candidates"} <= set(body)
+    if body["xgboost_status"] == "ok":
+        assert "xgboost" in [c["name"] for c in body["candidates"]]
+        assert len(body["explanation"]["top_contributions"]) == 5 and body["feature_importance"]
+    else:
+        assert body["explanation"] is None
     assert client.get("/regional/overview", headers=admin_headers).status_code == 200
 
 

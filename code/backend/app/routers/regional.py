@@ -32,7 +32,8 @@ def _bank_view(db: Session, bank: models.BloodBank) -> dict:
         if len(rows) < 20:
             continue
         df = pd.DataFrame([{"date": r.date, "units_demanded": r.units_demanded} for r in rows])
-        fc = forecast_demand(df, 7, sarima_cached_only=True)  # many series: SARIMA once the startup warm-up has fitted it
+        # many series: SARIMA and XGBoost only once the warm-up / background worker has fitted them
+        fc = forecast_demand(df, 7, sarima_cached_only=True, use_xgboost=True, xgboost_cached_only=True, series_key=(bank.id, bg))
         risk = assess_risk(qty, fc["predicted_units"])
         groups[bg] = {
             "stock": qty, "predicted_demand": risk["predicted_demand"], "shortfall": risk["shortfall"],

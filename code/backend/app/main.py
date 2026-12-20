@@ -90,14 +90,16 @@ def health():
 
 @app.on_event("startup")
 def _start_sarima_warmup():
-    """Fit SARIMA for every bank and blood group in the background after startup, so pages that
-    compare it (dashboard, risk, regional, evaluation) are fast. Off in tests or with BLOODLINE_SARIMA_WARMUP=0."""
+    """Fit SARIMA and XGBoost for every bank and blood group in the background after startup, so pages
+    that compare them (dashboard, risk, regional, evaluation) are fast. Off in tests or with BLOODLINE_SARIMA_WARMUP=0."""
     import sys
     import threading
 
+    from .services import xgb_forecast
     from .services.forecasting import sarima_available, sarima_evaluate
 
-    if "pytest" in sys.modules or os.getenv("BLOODLINE_SARIMA_WARMUP", "1") == "0" or not sarima_available():
+    use_sarima, use_xgb = sarima_available(), xgb_forecast.available()
+    if "pytest" in sys.modules or os.getenv("BLOODLINE_SARIMA_WARMUP", "1") == "0" or not (use_sarima or use_xgb):
         return
 
     def run():
@@ -113,13 +115,18 @@ def _start_sarima_warmup():
             for bank in banks:
                 rows = (db.query(models.DemandHistory).filter(models.DemandHistory.blood_bank_id == bank.id)
                         .order_by(models.DemandHistory.date).all())
-                by_group = {}
+                by_group, dates = {}, {}
                 for r in rows:
-                    by_group.setdefault(getattr(r.blood_group, "value", r.blood_group), []).append(r.units_demanded)
-                for values in by_group.values():
-                    sarima_evaluate(pd.Series(values, dtype=float))
+                    g = getattr(r.blood_group, "value", r.blood_group)
+                    by_group.setdefault(g, []).append(r.units_demanded)
+                    dates.setdefault(g, []).append(r.date)
+                for g, values in by_group.items():
+                    if use_sarima:
+                        sarima_evaluate(pd.Series(values, dtype=float))
+                    if use_xgb:  # small model, one thread: about a second per series on the free tier
+                        xgb_forecast.evaluate(pd.Series(values, dtype=float), 7, dates=dates[g], key=(bank.id, g))
         except Exception as e:  # never let the warm-up affect the running API
-            print("SARIMA warm-up stopped:", e)
+            print("Model warm-up stopped:", e)
         finally:
             db.close()
 
