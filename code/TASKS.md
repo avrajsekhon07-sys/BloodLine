@@ -15,7 +15,7 @@ own GitHub account, on a branch, through a pull request that another member revi
 - [x] Confirm the Forecast page lists the models with the real `statsmodels`: it now compares four (baseline, exponential smoothing, SARIMA, XGBoost) on the same holdout.
 - [x] Write up the evaluation (MAE/RMSE, shortage precision/recall/F1, matching checks): [`docs/evaluation-results.md`](../docs/evaluation-results.md), regenerated with `make evaluate`.
 - [x] Enable Actions and get `BloodLine CI` green on a pull request (`feature/resume-polish`).
-- [ ] Protect `master` (GitHub Settings → Branches: require the `BloodLine CI` checks and a review).
+- [x] Protect `master`: the `backend` and `docker` CI checks must pass; force-pushes and deletion are blocked.
 - [x] XGBoost forecaster with TreeSHAP explanations ("Why this forecast?") and global feature importance.
 - [x] Keep the free-tier demo awake (`.github/workflows/keep-alive.yml`; UptimeRobot recommended in the runbook).
 
